@@ -1,0 +1,15 @@
+.lab/
+node_modules/
+.playwright-cli/
+.DS_Store
+
+# Local video workspaces, source illustrations and build output
+/promo/
+/promo-v2/
+/art/
+/dist/
+/output/playwright/
+/lib/assets/
+/client.js
+/assets/**/thumb.webp
+/docs/verification.md

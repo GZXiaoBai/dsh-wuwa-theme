@@ -1,0 +1,45 @@
+// Desktop-scale emblems plus deliberately separate tiny pixel silhouettes.
+const ink='#32273f'
+const motifs={
+  bloom:'<path fill="#bf2951" d="M30 28C2 31 2 3 17 8Q29 10 30 28C24 3 50 0 48 14Q47 24 30 28C57 11 68 38 51 42Q40 44 30 28C53 48 34 64 26 53Q21 47 30 28C30 55 2 56 5 41Q8 29 30 28Z"/><circle cx="30" cy="29" r="6" fill="#ffda96"/>',
+  music:'<path fill="#8b2347" d="M16 13L50 5V39C50 55 25 52 30 40Q33 34 43 35V19L23 25V46C21 60 1 55 4 45Q7 37 16 39Z"/><path fill="none" stroke="#fddfa9" d="M22 16L44 11"/>',
+  baton:'<path fill="#ffefcf" d="M50 4L56 7L22 44L17 39Z"/><path fill="#c93759" d="M16 32L29 43L9 56L3 51Z"/><path d="M15 38L21 44" stroke="#ffd26f"/>',
+  ruby:'<path fill="#ea3969" d="M4 20L18 6H42L56 20L30 55Z"/><path d="M4 20H56M18 6L15 20L30 55L45 20L42 6M15 20L30 6L45 20" fill="none"/><path stroke="white" d="M17 13L13 17"/>',
+  planet:'<circle cx="30" cy="30" r="20" fill="#fd97bd"/><path fill="#67def5" d="M9 30C-22 72 88 11 51 19L52 23C68 25 2 57 12 34Z"/><path d="M16 25Q19 15 29 15" fill="none" stroke="white" stroke-width="4"/><path d="M48 4V14M43 9H53" stroke="#d162ac"/>',
+  signal:'<path fill="#86e7f7" d="M6 38H16V53H6ZM24 23H34V53H24ZM42 7H52V53H42Z"/><path d="M6 15L11 16L14 10L16 16L22 18L16 21L13 26L11 20Z" fill="#ff80b7"/>',
+  wings:'<path fill="#fff" d="M28 27L3 13Q5 35 19 36L12 36Q16 47 30 43Q43 47 49 36H41Q56 32 57 13L32 27Z"/><path fill="#69dbff" d="M30 13L35 24L45 29L35 34L30 47L24 34L14 29L25 24Z"/>',
+  comet:'<path fill="#c6f7ff" d="M52 6L31 43L16 29Z"/><path fill="#fc94d1" d="M24 19L29 30L42 33L32 41L33 54L22 48L10 54L13 41L4 33L18 30Z"/><path stroke="#65bfde" d="M16 20L29 7M40 41L54 26"/>',
+  moon:'<path fill="#6be6ff" d="M37 5C18 15 24 43 55 33C48 63 7 59 5 31Q6 5 37 5Z"/><path fill="#ffd587" d="M45 5L48 13L56 16L48 19L45 27L42 20L34 16L42 13Z"/>',
+  bear:'<circle cx="13" cy="16" r="10" fill="#665067"/><circle cx="47" cy="16" r="10" fill="#665067"/><ellipse cx="30" cy="33" rx="24" ry="20" fill="#49384c"/><path stroke="#ffc780" d="M15 26L22 33M22 26L15 33M38 26L45 33M45 26L38 33"/><ellipse cx="30" cy="39" rx="7" ry="5" fill="#fff4de"/><path d="M28 37H32"/>',
+  jewel:'<path fill="#b797ed" d="M9 28L30 3L52 28L30 57Z"/><path fill="#6ee4ff" d="M16 28L30 15L45 28L30 45Z"/><path stroke="white" d="M25 29L30 23"/>',
+  twin:'<path fill="#ffbebd" d="M4 27L12 18L24 20L30 31L24 46L12 48L4 38Z"/><circle fill="#ffe7a2" cx="38" cy="32" r="17"/><circle fill="#9be3ff" cx="28" cy="21" r="15"/><path d="M25 13L31 28M20 20H36" stroke="#fff"/>',
+}
+const sprites={
+  bloom:['...rr...','...pr...','rr.pp.rr','rppyyppp','..ryyr..','.pr..rp.','.rr..rr.'],
+  ruby:['..rrrr..','.rpwwpr.','rpwppppr','.rppppr.','..rppr..','...rr...'],
+  music:['...rrrrr','...r..rr','...r..rr','...r..rr','.rrr.rrr','rrrr.rr.','.rr.....'],
+  planet:['....pp....','..ppwwpp..','.ppwpppprc','.pppppcccr','.ppcccppp.','cccprrrr..','..rrrrr...'],
+  signal:['......cc','......cc','...cc.cc','...cc.cc','cc.cc.cc','cc.cc.cc'],
+  wings:['...c.c...','w..ccc..w','ww.cyc.ww','.wwcycww.','...ccc...','....c....'],
+  moon:['...ccc..','..cw..y.','.cw....y','ccw.....','ccw....c','.ccwwcc.','..cccc..'],
+  bear:['kk....kk','kkkkkkkk','.kykkyk.','.kkwwkk.','.kkkkkk.'],
+  jewel:['...v...','..vcv..','.vcwcv.','vcwwwcv','.vcwcv.','..vcv..','...v...'],
+}
+function pixel(rows){
+  const cells=rows.flatMap((row,y)=>[...row].map((v,x)=>[x+1,y+1,v])).filter(t=>t[2]!=='.')
+  const colors={r:'#c52c53',p:'#ff98b9',w:'#fff8e9',c:'#66efff',y:'#ffdd7b',k:'#784761',v:'#c091ff'}
+  return [rows[0].length+2,rows.length+2,[1,0].map(n=>cells.map(([x,y,k])=>
+    '<rect x="'+(x-n)+'" y="'+(y-n)+'" width="'+(1+n*2)+'" height="'+(1+n*2)+'" fill="'+(n?ink:colors[k])+'"/>').join('')).join('')]
+}
+export function badgeStyles(){
+  return ['sticker','pixel'].map(kind=>{
+    const pixelated=kind==='pixel'
+    const defs=Object.entries(pixelated?sprites:motifs).map(([key,src])=>{
+      const [w,h,d]=pixelated?pixel(src):[60,60,src]
+      const attr=pixelated?'shape-rendering="crispEdges"':'stroke="'+ink+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" '+attr+'>'+d+'</svg>'
+      return '--pb-art-'+key+':url("data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')+'");'
+    })
+    return 'body[data-phoebe='+kind+']{'+defs.join('')+'}'
+  }).join('')
+}
