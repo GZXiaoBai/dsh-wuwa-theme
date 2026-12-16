@@ -9,6 +9,12 @@ import {readdirSync} from 'node:fs'
 import {Config} from '../index.js'
 
 const {tokens,reaction}=vm.runInNewContext(read('src/palette.js','utf8')+';({tokens,reaction})')
+function browser(load,document){
+ const source={getSnapshot:()=>({ids:[],byId:{},phase:'ready',items:[],archivedSessionIds:[]}),subscribe:()=>()=>{}}
+ const services={sessions:{list:source},workspaces:{list:source},uiSession:{sessionStatus:source}}
+ const env={document:{...document,addEventListener(){},removeEventListener(){}},addEventListener(){},removeEventListener(){},__ModuleLoader__:{load}}
+ return {services,globals:{window:env,document,clearTimeout,setTimeout:()=>0,structuredClone}}
+}
 const pkg=JSON.parse(read('package.json','utf8'))
 test('configuration has versioned host entry and default settings',()=>{
   assert.equal(pkg.engines.dsh,'^0.3.0-rc.3')
@@ -61,10 +67,10 @@ test('bundle uses a single reversible layer and all scoped slots',()=>{
   const disposers=[],slots=new Map()
   const body={style:{setProperty(){},removeProperty(){}},dataset:{},toggleAttribute(){},removeAttribute(name){delete this.dataset[name==='data-phoebe'?'phoebe':'pbDetail']}}
   const document={body,head:{append(s){assert.ok(s.textContent.includes('--pb-peek-img'));sheet=true}},createElement(){return {dataset:{},remove(){sheet=false}}}}
-  vm.runInNewContext(read('client.js','utf8'),{document,clearTimeout,window:{__ModuleLoader__:{load(x){mod=x}}}})
+  const {services,globals}=browser(x=>mod=x,document);vm.runInNewContext(read('client.js','utf8'),globals)
   assert.equal(mod.id,pkg.name)
-  const ctx={
-    configForms:{get(id){assert.equal(id,'phoebe-theme');return {getSnapshot:()=>({value:prefs}),subscribe(fn){listener=fn;return ()=>{listener=null}}}}},
+  const ctx={...services,
+    configForms:{get(id){assert.equal(id,'phoebe-theme');return {getSnapshot:()=>({value:prefs}),subscribe(fn){listener??=fn;return ()=>{if(listener===fn)listener=null}}}}},
     locale:{register(){return ()=>{}},bind(){return k=>k},subscribe(){return ()=>{}}},
     slots:{inject(name,fn){disposers.push(fn())},register(o,c){slots.set(o.name,c);return ()=>slots.delete(o.name)}},
     theme:{overrideTokens(name,data){assert.equal(name,pkg.name);layer=data;return ()=>{if(layer===data)layer=undefined}}},
@@ -74,7 +80,7 @@ test('bundle uses a single reversible layer and all scoped slots',()=>{
   for(let i=0;i<2;i++){
     prefs=undefined
     p.apply(ctx)
-    assert.equal(slots.size,7)
+    assert.equal(slots.size,11)
     assert.equal(body.dataset.phoebe,'sticker')
     assert.equal(typeof slots.get('conversation.hero.frame'),'function')
     assert.ok(slots.has('plugins.bundle.config'))
@@ -138,11 +144,11 @@ test('content-addressed assets are complete and entry stays under 200kB',()=>{
   const entry=read('client.js','utf8')
   assert.ok(Buffer.byteLength(entry)<200000)
   assert.equal(pkg.exports['./assets/*'],'./lib/assets/*')
-  assert.equal(pkg.version,'2.0.0')
+  assert.equal(pkg.version,'3.0.0')
   assert.ok(pkg.files.includes('lib/assets'))
   assert.doesNotMatch(entry,/data:image\//)
   const files=readdirSync('lib/assets')
-  const paths=[...entry.matchAll(/([a-z-]+-[a-f0-9]{12}\.(?:webp|svg))/g)].map(m=>m[1])
+  const paths=[...entry.matchAll(/([a-z0-9-]+-[a-f0-9]{12}\.(?:webp|svg))/g)].map(m=>m[1])
   assert.deepEqual(new Set(paths),new Set(files))
   for(const path of files){
     const bytes=read('lib/assets/'+path)
@@ -156,14 +162,15 @@ function fixture(set,stateValue={value:defaults,status:'ready',writable:true}){
   const slots={},state=[],styles=[]
   const root={style:{setProperty(){},removeProperty(){}},dataset:{},toggleAttribute(){}}
   const document={body:root,head:{append:node=>styles.push(node)},createElement(){return {dataset:{}}}}
-  vm.runInNewContext(read('client.js','utf8'),{document,window:{__ModuleLoader__:{load(x){plugin=x}}}})
+  const {services,globals}=browser(x=>plugin=x,document);vm.runInNewContext(read('client.js','utf8'),globals)
   const React={
     createElement:(type,props,...children)=>({type,props,children}),
     useSyncExternalStore:(_,snapshot)=>snapshot(),
+    useEffect:()=>{},useReducer:(reducer,initial)=>[initial,()=>{}],
     useState:value=>[value,x=>state.push(x)],useRef:current=>({current}),
   }
   const mod=plugin.factory(Object.assign(()=>React,{asset:path=>path}))
-  mod.apply({
+  mod.apply({...services,
     configForms:{get:()=>({set,subscribe:()=>()=>{},getSnapshot:()=>stateValue})},
     theme:{overrideTokens:()=>()=>{}},locale:{register(){},bind:()=>x=>x,subscribe(){}},
     slots:{inject(name,fn){fn()},register(o,c){slots[o.name]=c}},
@@ -212,4 +219,11 @@ test('no wrong portrait or theme is painted before host settings arrive',()=>{
   assert.equal(slots['conversation.hero.brand.mark']({t:k=>k}),null)
   assert.equal(slots['sidebar.footer.action']({wide:true,t:k=>k}),null)
   assert.equal(slots['plugins.bundle.config']({t:k=>k,useTheme:()=>false}).type,'p')
+})
+
+test('main panel can mount the lazy room including the retry effect dependencies',()=>{
+  const {slots}=fixture()
+  const element=slots.main({useTheme:()=>false})
+  assert.equal(element.props.part,'room')
+  assert.equal(element.type(element.props).props.role,'status')
 })

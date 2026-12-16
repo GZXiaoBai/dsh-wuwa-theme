@@ -1,0 +1,14 @@
+.dq-prompts .dq-flex input{flex:1}
+.dq-prompts .dq-flex{flex-wrap:nowrap}
+.dq-prompts .dq-paper{padding:12px}
+.dq-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:9px}
+.dq-modal .dq-library{display:flex;flex-direction:column;max-height:45dvh;overflow:auto;padding:3px}
+.dq-library article{background:var(--pb-card);display:flex;align-items:center;gap:5px;min-width:0;border:1px solid var(--pb-line);padding:8px;border-radius:var(--r2)}
+.dq-library article:hover{border-color:var(--pb-blue)}
+.dq .dq-insert{min-width:0;flex:1;text-align:left;display:flex;gap:8px;align-items:center}
+.dq .dq-insert>span:last-child{display:grid;min-width:0}
+.dq .dq-insert small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dq .dq-library .dq-link[aria-pressed]{font-size:20px}
+.dq .dq-library .dq-link[aria-pressed=true]{color:var(--pb-edge)}
+.dq-library .dq-row-art{width:35px;height:35px}
+.dq-modal .dq-row-art{width:30px;height:30px}

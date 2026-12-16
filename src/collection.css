@@ -43,8 +43,8 @@ body[data-phoebe][data-pb-reactions] [data-tool][data-state=error] [data-disclos
   content:"";flex:0 0 28px;height:26px;background:var(--pb-debug-img) center / contain no-repeat;
 }
 body[data-phoebe][data-pb-reactions] [data-approval-key] {--pb-alert:var(--pb-idea-img);border-inline-start:3px solid var(--pb-gold)}
-body[data-phoebe] [data-code-block-banner] button:hover [data-icon^=dsw-icon-copy] {color:var(--pb-action)}
-body[data-phoebe][data-ds-dark-theme] [data-code-block-banner] button:hover [data-icon^=dsw-icon-copy] {color:var(--pb-blue)}
+body:not([data-pb-off~=windows])[data-phoebe] [data-code-block-banner] button:hover [data-icon^=dsw-icon-copy] {color:var(--pb-action)}
+body:not([data-pb-off~=windows])[data-phoebe][data-ds-dark-theme] [data-code-block-banner] button:hover [data-icon^=dsw-icon-copy] {color:var(--pb-blue)}
 body[data-phoebe] [data-dockkit-pane] [role=treeitem][aria-selected=true]{background:var(--pb-active);color:var(--pb-ink)}
 body[data-phoebe] [data-dockkit-pane] [role=treeitem] [data-icon*="file-"]{color:var(--pb-blue)}
 body[data-phoebe] [data-dockkit-pane] [role=treeitem] [data-icon*="code-"]{color:var(--pb-purple)}
@@ -129,8 +129,8 @@ body[data-pb-scenery]:not([data-pb-cast=phoebe]) .pb-head .pb-tiny {background-i
 body[data-pb-scenery]:not([data-pb-cast=phoebe]) .pb-head .pb-trail {display:none}
 body[data-pb-cast]:not([data-pb-cast=phoebe]) [data-chat-flow-kind=assistant-step] :is(h1,h2)::before,
 body[data-pb-cast]:not([data-pb-cast=phoebe]) [data-session-panel] [data-section-collapse]::before {background-image:var(--pb-mark)}
-body[data-pb-cast]:not([data-pb-cast=phoebe]) [data-code-block-banner] [class*="_heading"]:before {background-image:var(--pb-a)}
-body[data-pb-cast]:not([data-pb-cast=phoebe]) [data-code-block-banner]::before {background-image:var(--pb-a)}
+body:not([data-pb-off~=windows])[data-pb-cast]:not([data-pb-cast=phoebe]) [data-code-block-banner] [class*="_heading"]:before {background-image:var(--pb-a)}
+body:not([data-pb-off~=windows])[data-pb-cast]:not([data-pb-cast=phoebe]) [data-code-block-banner]::before {background-image:var(--pb-a)}
 body[data-pb-cast]:not([data-pb-cast=phoebe]) [class$=_toast] {border-inline-start-color:var(--pb-hue)}
 body[data-pb-cast]:not([data-pb-cast=phoebe])[data-pb-detail=rich] [data-conversation-content]:has(.pb-scene) [data-composer-card]:after {
   width:42px;height:42px;right:23px;top:-19px;background:var(--pb-mark) center/contain no-repeat;transform:rotate(6deg)

@@ -1,6 +1,12 @@
 const id='phoebe-theme'
 const pkg='@local/dsh-theme-phoebe'
-const zh={
+const captions=[
+ ['键盘搭子','整理文件','认真记事','面包枕头','早呀','理线中','便笺墙','收工啦'],
+ ['探案中','核对清单','热可可','乱成一团','找到啦','换副眼镜','起拍','小青蛙'],
+ ['发射信号','请注意','来信了','庆祝','接线员','星图','纸飞机','点火'],
+ ['对台本','抱紧小熊','番茄钟','谢幕','开拍','沙漏','困啦','奖牌']
+]
+const zh={room:'值班室',meeting:'晨会',review:'代码审查',snack:'下午茶',home:'收工',
   title:'鸣潮四重奏', yaya:'娅娅 · 达妮娅',quartet:'四人同框','yaya.day':'月光剧场','yaya.night':'暗星假面','quartet.day':'四人工作室','quartet.night':'星夜排练厅','yaya.hello':'娅娅来啦～','yaya.draft':'下一幕是？','quartet.hello':'全员就位！','quartet.draft':'收到信号啦！',
   'yaya.0':'开场啦，别眨眼','yaya.1':'谁藏了个小彩蛋？','yaya.2':'幕间休息','yaya.3':'再对一遍台本','yaya.4':'完美谢幕！','yaya.5':'下一幕交给我', phoebe:'菲比啾比', nuo:'弗糯糯', ai:'小爱 · 爱弥斯', trio:'三人同框',
   'phoebe.day':'海风温和','phoebe.night':'拉古那之夜','nuo.day':'绯红花园','nuo.night':'夜幕圆舞曲',
@@ -22,7 +28,7 @@ const zh={
   'ai.0':'信号满格！','ai.1':'锁定异常信号','ai.2':'补充星星能量','ai.3':'查收星际手册','ai.4':'任务星点亮！','ai.5':'灵感接通啦！',
   comeback:'上一行也是这么说的',timeLine:'现在已经',hourUnit:' 点了哦',
 }
-const en={
+const en={room:'Duty room',meeting:'Standup',review:'Review',snack:'Tea break',home:'Off duty',
   title:'Wuthering Waves quartet',yaya:'Denia',quartet:'Quartet','yaya.day':'Moonlit stage','yaya.night':'Dark star','quartet.day':'Studio day','quartet.night':'Rehearsal','yaya.hello':'Hello!','yaya.draft':'Next act?','quartet.hello':'All set!','quartet.draft':'Signal OK!',
   'yaya.0':'Curtain up','yaya.1':'A hidden gem?','yaya.2':'Intermission','yaya.3':'Check the script','yaya.4':'Curtain call','yaya.5':'I’m up next',phoebe:'Phoebe',nuo:'Phrolova',ai:'Aemeath',trio:'All three',
   'phoebe.day':'Seabreeze','phoebe.night':'Ragunna nights','nuo.day':'Crimson garden','nuo.night':'Nocturne',
@@ -53,6 +59,11 @@ function apply(ctx){
     return {...defaults,...state.value,loading:pendingConfig(state)}
   }
   const urls=new Map()
+  const local=localStore(window)
+  const options=()=>({...defaults,...snapshot().value})
+  const duty=dutyRuntime(ctx,local,options,window)
+  ctx.effect(()=>()=>local.close())
+  ctx.effect(()=>duty.start())
   function url(ch,kind,key){
     const path=assets[ch][kind][key]
     if(!path)return ''
@@ -83,23 +94,29 @@ function apply(ctx){
     function sync(){
       const state=snapshot()
       if(pendingConfig(state))return
-      const {style,character,density,scenery,reactions,dialogue,motion}={...defaults,...state.value}
-      if(last!==style+character){
+      const p=effective(options(),local.get())
+      const {style,character,density,scenery,reactions,dialogue,motion}=p
+      duty.record(character,style)
+      const key=[style,character,p.accent,p.customColor,p.reading,p.windows].join(':')
+      if(last!==key){
         const old=release
-        release=ctx.theme.overrideTokens(pkg,tokens(style,character))
+        release=ctx.theme.overrideTokens(pkg,tokens(style,character,p))
         old?.()
-        last=style+character
+        last=key
       }
       root.dataset.phoebe=style
       root.dataset.pbCast=character
       root.dataset.pbDetail=density
-      for(const [key,on] of Object.entries({scenery,reactions,dialogue,motion}))root.toggleAttribute('data-pb-'+key,on)
+      root.dataset.pbSize=p.portraitSize
+      root.dataset.pbTexture=p.texture
+      root.dataset.pbOff=['avatars','props','bubbles','icons','windows','companion'].filter(k=>!p[k]).concat(p.reading?['reading']:[]).join(' ')
+      for(const [key,on] of Object.entries({scenery:scenery&&p.avatars,reactions:reactions&&p.avatars,dialogue,motion}))root.toggleAttribute('data-pb-'+key,on)
     }
     sync()
-    const off=subscribe(sync)
+    const off=subscribe(sync),offClock=local.subscribe(sync),offDay=duty.calendar.subscribe(sync)
     return ()=>{
-      off();offLocale();root.style.removeProperty('--pb-bug-line');sheet.remove()
-      for(const key of ['cast','detail','scenery','reactions','dialogue','motion'])root.removeAttribute('data-pb-'+key)
+      off();offClock();offDay();offLocale();root.style.removeProperty('--pb-bug-line');sheet.remove()
+      for(const key of ['size','texture','off','cast','detail','scenery','reactions','dialogue','motion'])root.removeAttribute('data-pb-'+key)
       root.removeAttribute('data-phoebe')
       release?.()
       urls.clear()
@@ -116,7 +133,7 @@ function apply(ctx){
     while(pending.length){
       const {field,value,resolve}=pending.shift()
       try{
-        const ok=field==='reset'
+        const ok=field==='patch'?await form.mutate(Object.entries(value).map(([key,v])=>({op:'set',path:[key],value:v}))):field==='reset'
           ?await form.mutate(Object.entries(defaults).map(([key,value])=>({op:'set',path:[key],value})))
           :await form.set(field,value)
         resolve(ok)
@@ -127,7 +144,7 @@ function apply(ctx){
   function commit(field,value){
     return new Promise(resolve=>{
       const tail=pending.at(-1)
-      if(tail&&tail.field===field&&field!=='reset')pending.pop().resolve(true)
+      if(tail&&tail.field===field&&!['reset','patch'].includes(field))pending.pop().resolve(true)
       pending.push({field,value,resolve})
       void flush()
     })
@@ -143,9 +160,10 @@ function apply(ctx){
       const n=++ticket.current
       setNote('')
       try{
-        const ok=await commit(field,value)
+        const ok=field==='character'&&state.value?.rotation!=='fixed'?await commit('patch',{character:value,rotation:'fixed'}):await commit(field,value)
         if(n===ticket.current)setNote(!ok?'failed':field==='reset'?'saved':'')
-      }catch{if(n===ticket.current)setNote('failed')}
+        return ok
+      }catch{if(n===ticket.current)setNote('failed');return false}
     }
     return {prefs:{...defaults,...state.value,loading:pendingConfig(state)},locked,write,note:locked?state.status==='loading'?'waiting':'locked':note}
   }
@@ -182,23 +200,23 @@ function apply(ctx){
     return h(React.Fragment,null,hero?h('div',{className:'pb-scene','aria-hidden':true}):null,children)
   }
   function Hero({t}){
-    const prefs=usePrefs(),ch=prefs.character,face=selected(prefs)
-    if(prefs.loading)return null
+    const prefs=useDisplay(),ch=prefs.character,face=selected(prefs)
+    if(prefs.loading||!prefs.avatars)return null
     return h('span',{className:'pb-head','aria-hidden':true,'data-face':face},
       h('span',{className:'pb-orbit'}),
       ...['left','right','spark','spark2','tiny','trail'].map(k=>h('i',{key:k,className:'pb-charm pb-'+k})),
       picture(prefs,face,'pb-hero'+(face==='hello'?'':' pb-alt')),
-      prefs.dialogue&&h('span',{className:'pb-greeting'},h('span',{className:'pb-default'},t(ch+'.hello')),
+      prefs.bubbles&&prefs.dialogue&&h('span',{className:'pb-greeting'},h('span',{className:'pb-default'},t(ch+'.hello')),
         h('span',{className:'pb-drafting'},isTeam(ch)&&picture(prefs,'idea','pb-signal'),t(ch+'.draft'))))
   }
   function NewSession({wide,children}){
-    const prefs=usePrefs()
-    return h(React.Fragment,null,children,wide&&prefs.density!=='quiet'?picture(prefs,'peek','pb-side'):null)
+    const prefs=useDisplay()
+    return h(React.Fragment,null,children,wide&&prefs.avatars&&prefs.density!=='quiet'?picture(prefs,'peek','pb-side'):null)
   }
   function Status({sessionId,useSessionStatus,compact,t}){
-    const prefs=usePrefs()
+    const prefs=useDisplay()
     const name=useSessionStatus(s=>reaction(s.get(sessionId)))
-    if(prefs.loading||!prefs.reactions || (compact&&(name==='nap'||prefs.density==='quiet')))return null
+    if(prefs.loading||!prefs.avatars||!prefs.reactions || (compact&&(name==='nap'||prefs.density==='quiet')))return null
     if(compact)return picture(prefs,name,'pb-row')
     return h(Current,{prefs,name,t})
   }
@@ -214,9 +232,11 @@ function apply(ctx){
   }
 
   function Desk({wide,t}){
-    const {prefs,locked,write,note}=useEditor()
-    if(prefs.loading||!wide||prefs.density==='quiet')return null
-    return h('section',{className:'pb-widget'},
+    const {locked,write,note}=useEditor()
+    const prefs=useDisplay()
+    if(prefs.loading||!wide)return null
+    if(!prefs.companion||prefs.density==='quiet')return h(Announcements)
+    return h('section',{className:'pb-widget'},h(Announcements),
       prefs.density==='rich'&&prefs.dialogue&&h(Buddy,{key:prefs.character,prefs,t}),
       h('div',{className:'pb-picks',role:'group','aria-label':t('role')},...cast.map(ch=>
         h('button',{type:'button',key:ch,disabled:locked,title:t(ch),'aria-label':t(ch),'aria-pressed':prefs.character===ch,
@@ -227,25 +247,48 @@ function apply(ctx){
       note==='failed'&&h('small',{role:'alert'},t(note)))
   }
   function Buddy({prefs,t}){
-    const [idx,next]=React.useReducer(n=>(n+1)%7,0)
-    const hh=useHour()
-    const trio=isTeam(prefs.character)
-    const ch=prefs.character==='quartet'&&idx>=5?'yaya':trio?['phoebe','nuo','ai','nuo','ai','phoebe','ai'][idx]:prefs.character
-    const pose=idx===5&&ch==='yaya'&&trio?'book':idx===6?{morning:'star',noon:'tea',evening:'book',late:'nap'}[period(hh)]:
-      (trio?['typing','pout','idea','debug','star','tea']:['typing','debug','tea','book','pass','idea'])[idx]
-    const line=idx===6?t(period(hh)):trio?[
-      t('phoebe.0'),t('comeback'),t('timeLine')+String(hh).padStart(2,'0')+t('hourUnit'),
-      t('nuo.1'),t('ai.5'),t(ch+'.2')][idx]:t(ch+'.'+idx)
-    return h('button',{className:'pb-desk',type:'button',onClick:next,title:t('next'),'aria-label':line+' · '+t('next')},
-      h('span',{className:'pb-says'},line),picture(prefs,pose==='typing'&&ch==='phoebe'&&prefs.style==='sticker'?'coder':pose,'pb-coder',ch))
+    const hh=useHour(),rows=useSignal(duty.queue),s=useLocal()
+    const mood=talkMood(new Date(),rows,s.clock)
+    const [pos,go]=React.useState(0)
+    const [chosen,pick]=React.useState(mood)
+    React.useEffect(()=>{pick(mood);go(0)},[mood])
+    const running=rows.some(r=>r.type==='typing')
+    const team=isTeam(prefs.character),members=prefs.character==='trio'?3:4
+    const page=team?Math.floor(pos/members):pos
+    const sequence=scriptsByMood[chosen]
+    const lines=sequence[page%sequence.length]
+    const who=team?solo[pos%members]:prefs.character
+    const index=solo.indexOf(who)
+    const line=lines[index].replace('{time}',hh+' 点')
+    React.useEffect(()=>{
+      if(!s.loaded||!running)return
+      const interval=1200000
+      const timeout=setTimeout(()=>{
+        if(document.hidden||!running)return
+        local.update(d=>{
+          if(Date.now()-d.lastTalk<interval)return false
+          d.lastTalk=Date.now();return true
+        }).then(ok=>{if(ok){
+          const stride=team?members:1
+          const jump=1+Math.floor(Math.random()*(scriptsByMood[mood].length-1))
+          pick(mood);go(n=>(Math.floor(n/stride)+jump)*stride)
+        }}).catch(()=>{})
+      },Math.max(1000,interval-(Date.now()-(s.lastTalk||Date.now()))))
+      return ()=>clearTimeout(timeout)
+    },[s.loaded,s.lastTalk,mood,running,pos,hh])
+    function next(){
+      if(chosen!==mood&&(!team||pos%members===members-1)){pick(mood);go(0)}
+      else go(n=>n+1)
+    }
+    return h('button',{className:'pb-desk',type:'button',onClick:next,title:t('next'),'aria-label':castName[who]+' · '+line+' · '+t('next')},
+      h('span',{className:'pb-says'},line),picture(prefs,'work'+((page+index)%8),'pb-coder',who))
   }
-
-  function Panel({t,useTheme}){
+  function Panel({t,useTheme,standalone=false}){
     const {prefs,locked,write,note}=useEditor()
     const dark=useTheme(s=>s.active.colorScheme==='dark')
+    const [show,setShow]=React.useState(false)
     if(prefs.loading)return h('p',{role:'status'},t('waiting'))
     const ch=prefs.character,team=isTeam(ch),time=dark?'night':'day'
-    const [show,setShow]=React.useState(false)
     function option(field,value,content){
       return h('button',{key:value,type:'button',disabled:locked,'aria-pressed':prefs[field]===value,
         onClick:()=>write(field,value)},content)
@@ -262,6 +305,7 @@ function apply(ctx){
         h('input',{type:'checkbox',role:'switch',disabled:locked,checked:prefs[key],onChange:ev=>write(key,ev.target.checked)}))
     }
     return h('section',{className:'pb-config','aria-label':t('title')},
+      !standalone&&prefs.room&&btn('打开四人值班室',()=>duty.navigate(),'dq-button'),
       h('div',{className:'pb-cap'},h('strong',null,t('role')),h('button',{type:'button',disabled:locked,onClick:()=>write('reset')},t('reset'))),
       note&&h('p',{role:'status'},t(note)),
       h('div',{className:'pb-cast',role:'group','aria-label':t('role')},...cast.map(person=>option('character',person,
@@ -269,15 +313,16 @@ function apply(ctx){
       h('div',{className:'pb-cap'},h('strong',null,t('art')),h('small',null,t('caption'))),
       h('div',{className:'pb-choices'},...styles.map(choice)),
       h('details',{open:show,onToggle:e=>setShow(e.currentTarget.open)},
-        h('summary',null,t(team?'photos':'album')+' · '+t('choose')+'  '+(team?4:17)),
-        show&&h('div',{className:'pb-album'+(team?' pb-groupalbum':'')},...(team?groups:faces).map(n=>
-          option(portraitField[ch],n,h(React.Fragment,null,picture(prefs,n,'',ch),h('small',null,t(n))))))),
+        h('summary',null,t(team?'photos':'album')+' · '+t('choose')+'  '+collection(ch).length),
+        show&&h('div',{className:'pb-album'+(team?' pb-groupalbum':'')},...collection(ch).map(n=>
+          option(portraitField[ch],n,h(React.Fragment,null,picture(prefs,n,'',ch),h('small',null,n.startsWith('work')?captions[solo.indexOf(ch)][Number(n.slice(4))]:t(n))))))),
       h('div',{className:'pb-pref'},t('density'),h('div',{className:'pb-density'},...['rich','normal','quiet'].map(n=>option('density',n,t(n))))),
-      h('div',{className:'pb-settings',role:'group','aria-label':t('display')},...['scenery','reactions','dialogue','motion'].map(toggle)))
+      h('div',{className:'pb-settings',role:'group','aria-label':t('display')},...['scenery','reactions','dialogue','motion'].map(toggle)),!standalone&&h(Lazy,{part:'studio',compact:true}))
   }
   function slot(name,options,component){
-    ctx.slots.inject(name,()=>ctx.slots.register({name,...options},component))
+    return ctx.slots.inject(name,()=>ctx.slots.register({name,...options},component))
   }
+  /*DUTY*/
   slot('conversation.hero.frame',{id},Frame)
   slot('conversation.hero.brand.mark',{locale:id},Hero)
   slot('sidebar.footer.action',{id,locale:id,order:100},Desk)

@@ -47,8 +47,8 @@ body[data-phoebe=pixel][data-pb-detail=rich] [data-message-bubble]::after {
 }
 /* Response badge follows the actual output. No assumptions about tool success. */
 body[data-phoebe] [data-chat-flow-kind=turn-process] {--pb-badge:var(--pb-peek-img)}
-body[data-phoebe] [data-chat-flow-kind=turn-process]:has(+ [data-chat-flow-kind=assistant-step] .md-code-block),
-body[data-phoebe] [data-chat-flow-kind=turn-process]:has(+ [data-step-process] + [data-chat-flow-kind=assistant-step] .md-code-block) {--pb-badge:var(--pb-spot)}
+body:not([data-pb-off~=windows])[data-phoebe] [data-chat-flow-kind=turn-process]:has(+ [data-chat-flow-kind=assistant-step] .md-code-block),
+body:not([data-pb-off~=windows])[data-phoebe] [data-chat-flow-kind=turn-process]:has(+ [data-step-process] + [data-chat-flow-kind=assistant-step] .md-code-block) {--pb-badge:var(--pb-spot)}
 body[data-phoebe] [data-chat-flow-kind=turn-process]:has(+ [data-step-process] [data-state=error]) {--pb-badge:var(--pb-debug-img)}
 body[data-phoebe] [data-turn-process] {
   gap:6px;align-items:center;padding:2px 0 6px;border-bottom:1px dashed var(--pb-rule);
@@ -76,29 +76,29 @@ body[data-phoebe] [data-chat-flow-kind=assistant-step] tbody tr:hover {backgroun
 body[data-phoebe] [data-chat-flow-kind=assistant-step] :is(a,button):focus-visible {outline:2px solid var(--pb-blue);outline-offset:1px}
 body[data-phoebe] [data-turn-tail] button:hover {color:var(--pb-blue);background-color:var(--pb-tint)}
 /* Notebook code snippets / high contrast cartridge windows. */
-body[data-phoebe] :is(.md-code-block,[data-terminal]) {
+body:not([data-pb-off~=windows])[data-phoebe] :is(.md-code-block,[data-terminal]) {
   border-radius:var(--dsw-radius-md);box-shadow:0 0 0 1px var(--pb-rule),0 3px var(--pb-shade);
 }
-body[data-phoebe] :is([data-code-block-banner],[data-terminal-banner]) {
+body:not([data-pb-off~=windows])[data-phoebe] :is([data-code-block-banner],[data-terminal-banner]) {
   background:var(--pb-tint);border-bottom:1px solid var(--pb-line);color:var(--pb-blue);
 }
-body[data-phoebe] [data-code-block-banner] {padding-inline:14px}
-body[data-phoebe] [data-code-block-banner] [class*="_heading"] {display:flex;align-items:center;gap:8px}
-body[data-phoebe] [data-code-block-banner] [class*="_language"] {font-weight:750;letter-spacing:.04em;color:var(--pb-blue)}
-body[data-phoebe=sticker] [data-code-block-banner] [class*="_heading"]:before {
+body:not([data-pb-off~=windows])[data-phoebe] [data-code-block-banner] {padding-inline:14px}
+body:not([data-pb-off~=windows])[data-phoebe] [data-code-block-banner] [class*="_heading"] {display:flex;align-items:center;gap:8px}
+body:not([data-pb-off~=windows])[data-phoebe] [data-code-block-banner] [class*="_language"] {font-weight:750;letter-spacing:.04em;color:var(--pb-blue)}
+body:not([data-pb-off~=windows])[data-phoebe=sticker] [data-code-block-banner] [class*="_heading"]:before {
   flex:none;display:inline-block;content:"";background:var(--pb-art-keys) center / contain no-repeat;width:27px;height:21px;transform:rotate(-6deg)
 }
-body[data-phoebe] [data-code-block-banner] button:hover {background:var(--pb-card);color:var(--pb-blue)}
-body[data-phoebe=pixel] :is(.md-code-block,[data-terminal]) {border-radius:0;box-shadow:0 0 0 2px var(--pb-edge),4px 5px 0 var(--pb-edge)}
-body[data-phoebe=pixel] :is([data-code-block-banner],[data-terminal-banner]) {
+body:not([data-pb-off~=windows])[data-phoebe] [data-code-block-banner] button:hover {background:var(--pb-card);color:var(--pb-blue)}
+body:not([data-pb-off~=windows])[data-phoebe=pixel] :is(.md-code-block,[data-terminal]) {border-radius:0;box-shadow:0 0 0 2px var(--pb-edge),4px 5px 0 var(--pb-edge)}
+body:not([data-pb-off~=windows])[data-phoebe=pixel] :is([data-code-block-banner],[data-terminal-banner]) {
   background-color:var(--pb-action);color:#fff;border-bottom:2px solid var(--pb-edge);
 }
-body[data-phoebe=pixel] [data-code-block-banner] :is([class*="_language"],button:not(:hover)) {color:white}
-body[data-phoebe=pixel] [data-code-block-banner]::before {
+body:not([data-pb-off~=windows])[data-phoebe=pixel] [data-code-block-banner] :is([class*="_language"],button:not(:hover)) {color:white}
+body:not([data-pb-off~=windows])[data-phoebe=pixel] [data-code-block-banner]::before {
   flex:none;width:18px;height:18px;content:"";background:var(--pb-art-disk) center/contain no-repeat;box-shadow:none;margin-right:7px;
 }
-body[data-phoebe=pixel] [data-code-block-banner] [class*="_heading"] {flex:1;min-width:0}
-body[data-phoebe=pixel] [data-code-block-banner] [class*="_heading"]::after {
+body:not([data-pb-off~=windows])[data-phoebe=pixel] [data-code-block-banner] [class*="_heading"] {flex:1;min-width:0}
+body:not([data-pb-off~=windows])[data-phoebe=pixel] [data-code-block-banner] [class*="_heading"]::after {
   content:"";flex:1;height:9px;margin-inline:10px;background:repeating-linear-gradient(0deg,#ffffff55 0 1px,transparent 1px 4px)
 }
 /* Process, permissions and dock */

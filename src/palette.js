@@ -66,8 +66,8 @@ for(const [ch,pair] of Object.entries(swatches)){
     pair[kind]=Object.fromEntries(Object.keys(palettes.sticker).map((key,i)=>[key,values.map(row=>'#'+row[i])]))
   }
 }
-function tokens(style,character='phoebe') {
-  const p = swatches[character]?.[style]||palettes[style], out = {}
+function tokens(style,character='phoebe',options) {
+  const p = tune(swatches[character]?.[style]||palettes[style],options), out = {}
   function write(key, pair) {
     const [light,dark] = typeof pair === 'string' ? p[pair] : pair
     out[key] = {light,dark}
@@ -135,4 +135,43 @@ function reaction(status) {
   if (status?.completionFailed) return 'oops'
   if (status?.completionUnread) return 'mail'
   return 'nap'
+}
+
+const accents={ocean:'#2473dd',rose:'#da467d',mint:'#10a386',amber:'#e19700',violet:'#874dd2'}
+function contrastPair(a,b){
+  function luma(hex){
+    const [r,g,b]=hex.slice(1).match(/../g).map(c=>parseInt(c,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+    return .2126*r+.7152*g+.0722*b
+  }
+  const x=luma(a),y=luma(b)
+  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)
+}
+function safeTone(base,bgs,lighten,threshold=4.55){
+  const parts=base.slice(1).match(/../g).map(h=>parseInt(h,16))
+  for(let i=0;i<=100;i++){
+    const hex='#'+parts.map(n=>Math.round(n+(lighten?255-n:-n)*i/100).toString(16).padStart(2,'0')).join('')
+    if(bgs.every(bg=>contrastPair(hex,bg)>=threshold))return hex
+  }
+  return lighten?'#ffffff':'#000000'
+}
+function tune(base,options){
+  if(!options)return base
+  const p={...base}
+  const swatch=options.accent==='custom'?options.customColor:accents[options.accent]
+  const pair=[0,1]
+  const surfaces=i=>['paper','side','card','panel','code'].map(k=>p[k][i])
+  if(/^#[0-9a-f]{6}$/i.test(swatch)){
+    p.blue=pair.map(i=>safeTone(swatch,surfaces(i),i))
+    p.action=pair.map(i=>safeTone(swatch,['#ffffff'],false,4.8))
+    p.hover=pair.map(i=>safeTone(swatch,['#ffffff'],false,6))
+  }
+  for(const fg of ['ink','muted','caption','blue','purple','green']){
+    p[fg]=pair.map(i=>safeTone(p[fg][i],surfaces(i),i))
+  }
+  if(options.reading){
+    p.paper=['#fbfbfa','#191c22'];p.code=['#eef1f5','#111419']
+    p.panel=['#f4f5f6','#23272f'];p.card=['#ffffff','#242830']
+    for(const fg of ['ink','muted','caption','blue','purple','green'])p[fg]=pair.map(i=>safeTone(p[fg][i],surfaces(i),i))
+  }
+  return p
 }

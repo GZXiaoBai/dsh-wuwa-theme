@@ -1,7 +1,7 @@
 {
   "name": "@local/dsh-theme-phoebe",
-  "version": "2.0.0",
-  "description": "鸣潮四重奏 · 菲比啾比 / 弗糯糯 / 爱弥斯 / 达妮娅",
+  "version": "3.0.0",
+  "description": "鸣潮四重奏 · 四人值班室 | DeepSeek Harness",
   "type": "module",
   "private": true,
   "engines": {
@@ -23,7 +23,8 @@
     "docs/DETAIL.md",
     "docs/preview.webp",
     "catalog.js",
-    "lib/assets"
+    "lib/assets",
+    "client.*.js"
   ],
   "dsh": {
     "bundle": {
@@ -37,7 +38,9 @@
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-session-status",
-        "@deepseek-ai/dsh-client-ui-sidebar"
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-layout"
       ]
     }
   },
@@ -50,6 +53,7 @@
     "release": "npm run build && npm test && npm pack --pack-destination dist"
   },
   "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
     "sharp": "^0.34.5"
   }
 }

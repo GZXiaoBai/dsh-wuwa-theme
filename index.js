@@ -1,10 +1,7 @@
 import z from '@deepseek-ai/schemastery'
-import {cast,defaults,faces,groups,styles} from './catalog.js'
-
-const choices={character:cast,style:styles,portrait:faces,nuoPortrait:faces,aiPortrait:faces,
-  yayaPortrait:faces,groupPortrait:groups,quartetPortrait:groups,density:['rich','normal','quiet']}
+import {choices,defaults} from "./catalog.js"
 export const Config=z.object(Object.fromEntries(Object.entries(defaults).map(([key,value])=>[
-  key,(choices[key]?z.union(choices[key]):z.boolean()).default(value).volatile()
+  key,(key==='customColor'?z.string().pattern(/^#[0-9a-fA-F]{6}$/):choices[key]?z.union(choices[key]):z.boolean()).default(value).volatile()
 ])))
 export function apply(ctx) {
   ctx.inject(['settings'], scope => {

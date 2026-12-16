@@ -60,7 +60,7 @@ body[data-phoebe] [data-composer-card] button[class*="_primary"]:not(:disabled):
 [data-phoebe][data-pb-reactions] [data-chat-running]:not([data-holding])::before {content:"";display:inline-block;width:32px;height:32px;flex:none;background:var(--pb-spot) center/contain no-repeat}
 [data-phoebe] [data-chat-node-key] [class$="_bubble"] {border:1px solid var(--pb-line);box-shadow:0 2px var(--pb-shade)}
 [data-phoebe] [data-chat-call-id] {--dsw-alias-bg-layer-2:var(--pb-panel)}
-[data-phoebe] [data-code-block-banner] {background-color:var(--pb-panel);border-bottom:1px solid var(--pb-line)}
+body:not([data-pb-off~=windows])[data-phoebe] [data-code-block-banner] {background-color:var(--pb-panel);border-bottom:1px solid var(--pb-line)}
 [data-phoebe] [data-dockkit-strip] {background:var(--pb-panel);border-bottom:1px solid var(--pb-line)}
 [data-phoebe] :is([role=menu],[role=listbox],[role=dialog],[class$="_toast"]) {outline:1px solid var(--pb-line)}
 [data-phoebe] [role=dialog] {box-shadow:var(--pb-frame),0 12px 44px #10152c24}

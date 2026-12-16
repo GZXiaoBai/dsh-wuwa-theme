@@ -1,0 +1,13 @@
+.dq-studio>.dq-paper>.pb-config{margin-top:0}
+.dq-studio>.dq-paper>h3{margin:16px 0 8px}
+.dq-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.dq-chips i {display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px}
+.dq .dq-chips button{padding:5px 7px;font-size:13px;border-radius:var(--r2)}
+.dq-chips button[aria-pressed=true],.dq-roster button[aria-pressed=true]{background:var(--pb-tint);box-shadow:0 0 0 1px var(--pb-blue)}
+.dq .dq-chips input[type=color] {padding:0;width:28px;height:28px;overflow:hidden}
+.dq-roster{margin:0 0 10px}
+.dq-roster .dq-button{padding:6px 10px}
+.dq-studio strong{overflow-wrap:anywhere}
+.dq-studio .pb-settings .pb-pref {gap:6px;flex-wrap:nowrap}
+.dq-studio .pb-pref input[type=checkbox]{flex:none}
+.dq-studio .dq-tiny{width:26px;height:26px}

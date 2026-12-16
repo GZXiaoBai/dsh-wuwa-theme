@@ -25,7 +25,7 @@ export function iconStyles(){
   const ids={folder:['folder-open','folder-close'],clock:['clock-outline'],plugin:['plugin-pinwheel-outline'],terminal:['terminal-outline'],pin:['pin-fill']}
   return ['sticker','pixel'].map((skin,i)=>Object.entries(ids).map(([name,prefixes])=>{
     const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" '+(i?'shape-rendering="crispEdges"':'stroke="#34405D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" fill="none"')+'>'+icons[name][i]+'</svg>'
-    const sel='body[data-phoebe="'+skin+'"] :is([data-slot="sidebar"],[data-dockkit-pane],[class*="_heroWorkspaceRow"]) :is('+prefixes.map(p=>'svg[data-icon^="dsw-icon-'+p+'"]').join(',')+')'
+    const sel='body:not([data-pb-off~=icons])[data-phoebe="'+skin+'"] :is([data-slot="sidebar"],[data-dockkit-pane],[class*="_heroWorkspaceRow"]) :is('+prefixes.map(p=>'svg[data-icon^="dsw-icon-'+p+'"]').join(',')+')'
     return sel+'{background:center/contain no-repeat url("data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')+'")}'+sel+'>use{visibility:hidden}'
   }).join('')).join('')
 }
