@@ -1,0 +1,586 @@
+TAP version 13
+# Subtest: three full rounds produce three photographs and a single unchanged bookmark
+ok 1 - three full rounds produce three photographs and a single unchanged bookmark
+  ---
+  duration_ms: 10.645292
+  type: 'test'
+  ...
+# Subtest: two real runtime timers settle in one transaction across windows and midnight
+ok 2 - two real runtime timers settle in one transaction across windows and midnight
+  ---
+  duration_ms: 3.512625
+  type: 'test'
+  ...
+# Subtest: paused, cancelled, resting and journal-disabled clocks never add photos
+ok 3 - paused, cancelled, resting and journal-disabled clocks never add photos
+  ---
+  duration_ms: 4.422917
+  type: 'test'
+  ...
+# Subtest: shuffle never repeats a subject within a series, even across refresh and page boundaries
+ok 4 - shuffle never repeats a subject within a series, even across refresh and page boundaries
+  ---
+  duration_ms: 27.548208
+  type: 'test'
+  ...
+# Subtest: stale editors cannot revive a cleared private note or overwrite a newer edit
+ok 5 - stale editors cannot revive a cleared private note or overwrite a newer edit
+  ---
+  duration_ms: 4.781417
+  type: 'test'
+  ...
+# Subtest: focus cleanup, album removal, bookmark deletion and achievements are separate
+ok 6 - focus cleanup, album removal, bookmark deletion and achievements are separate
+  ---
+  duration_ms: 8.487
+  type: 'test'
+  ...
+# Subtest: photo write failure aborts the statistics and card too, with a single settlement on retry
+ok 7 - photo write failure aborts the statistics and card too, with a single settlement on retry
+  ---
+  duration_ms: 2.874417
+  type: 'test'
+  ...
+# Subtest: v3 → v4 → writable v3 → v4 preserves all eight looks, new characters and journal
+ok 8 - v3 → v4 → writable v3 → v4 preserves all eight looks, new characters and journal
+  ---
+  duration_ms: 5.998208
+  type: 'test'
+  ...
+# Subtest: clearing focus on v3 must not resurrect a hidden Xixi card on v4
+ok 9 - clearing focus on v3 must not resurrect a hidden Xixi card on v4
+  ---
+  duration_ms: 2.423625
+  type: 'test'
+  ...
+# Subtest: five roles rotate and the old four-member badge can still be earned first
+ok 10 - five roles rotate and the old four-member badge can still be earned first
+  ---
+  duration_ms: 0.34175
+  type: 'test'
+  ...
+# Subtest: printed face draws only bundled art and public fields in both styles
+ok 11 - printed face draws only bundled art and public fields in both styles
+  ---
+  duration_ms: 1.268916
+  type: 'test'
+  ...
+# Subtest: v3 prompt rendering sees only known avatars, v4 restores original authors and new built-in stars
+ok 12 - v3 prompt rendering sees only known avatars, v4 restores original authors and new built-in stars
+  ---
+  duration_ms: 3.139417
+  type: 'test'
+  ...
+# Subtest: turning the journal on mid-round does not announce a photograph that was never taken
+ok 13 - turning the journal on mid-round does not announce a photograph that was never taken
+  ---
+  duration_ms: 2.720292
+  type: 'test'
+  ...
+# Subtest: v1.1 and v2 settings still resolve including the original 13 fields
+ok 14 - v1.1 and v2 settings still resolve including the original 13 fields
+  ---
+  duration_ms: 2.991333
+  type: 'test'
+  ...
+# Subtest: day schedule has stable local date boundaries and reproducible favorite pool
+ok 15 - day schedule has stable local date boundaries and reproducible favorite pool
+  ---
+  duration_ms: 0.333916
+  type: 'test'
+  ...
+# Subtest: work pauses, resumes, settles by deadline even on wake, no auto restart
+ok 16 - work pauses, resumes, settles by deadline even on wake, no auto restart
+  ---
+  duration_ms: 0.27025
+  type: 'test'
+  ...
+# Subtest: early stop and stale actions cannot count or affect another round
+ok 17 - early stop and stale actions cannot count or affect another round
+  ---
+  duration_ms: 0.152375
+  type: 'test'
+  ...
+# Subtest: two simultaneous IndexedDB writers settle once; reopening retains data
+ok 18 - two simultaneous IndexedDB writers settle once; reopening retains data
+  ---
+  duration_ms: 8.260666
+  type: 'test'
+  ...
+# Subtest: no local database falls back to memory; clear by category and prune ninety days
+ok 19 - no local database falls back to memory; clear by category and prune ninety days
+  ---
+  duration_ms: 0.671958
+  type: 'test'
+  ...
+# Subtest: queue deduplicates and filters noncatalog, archived, blank and child rows
+ok 20 - queue deduplicates and filters noncatalog, archived, blank and child rows
+  ---
+  duration_ms: 0.4225
+  type: 'test'
+  ...
+# Subtest: insert uses captured revision and appends at selection end, no whole-draft replacement
+ok 21 - insert uses captured revision and appends at selection end, no whole-draft replacement
+  ---
+  duration_ms: 0.329083
+  type: 'test'
+  ...
+# Subtest: JSON is a closed, plain appearance format and rejects active content
+ok 22 - JSON is a closed, plain appearance format and rejects active content
+  ---
+  duration_ms: 0.835
+  type: 'test'
+  ...
+# Subtest: all presets and extreme custom colors meet 4.5:1 on paper, cards and code
+ok 23 - all presets and extreme custom colors meet 4.5:1 on paper, cards and code
+  ---
+  duration_ms: 572.001708
+  type: 'test'
+  ...
+# Subtest: daily conversations, medals, stickers and chunks are complete
+ok 24 - daily conversations, medals, stickers and chunks are complete
+  ---
+  duration_ms: 7.229958
+  type: 'test'
+  ...
+# Subtest: multiple sessions coalesce into one notice and do not replay on repeated snapshots
+ok 25 - multiple sessions coalesce into one notice and do not replay on repeated snapshots
+  ---
+  duration_ms: 542.665
+  type: 'test'
+  ...
+# Subtest: new portraits and group photos have distinct local assets in both styles
+ok 26 - new portraits and group photos have distinct local assets in both styles
+  ---
+  duration_ms: 112.886208
+  type: 'test'
+  ...
+# Subtest: desktop RPC verifies both host and authenticated owner peer, independently of URL
+ok 27 - desktop RPC verifies both host and authenticated owner peer, independently of URL
+  ---
+  duration_ms: 1.357458
+  type: 'test'
+  ...
+# Subtest: native select is fixed to supported desktop combinations, without shell or secrets
+ok 28 - native select is fixed to supported desktop combinations, without shell or secrets
+  ---
+  duration_ms: 0.644166
+  type: 'test'
+  ...
+# Subtest: no metadata, text, settings command or session ID reaches the companion
+ok 29 - no metadata, text, settings command or session ID reaches the companion
+  ---
+  duration_ms: 4.175291
+  type: 'test'
+  ...
+# Subtest: a malformed message cannot start a companion or execute a command
+ok 30 - a malformed message cannot start a companion or execute a command
+  ---
+  duration_ms: 0.670167
+  type: 'test'
+  ...
+# Subtest: same-host clients never duplicate native processes and stale clients cannot stop a different one
+ok 31 - same-host clients never duplicate native processes and stale clients cannot stop a different one
+  ---
+  duration_ms: 7.564083
+  type: 'test'
+  ...
+# Subtest: missing ACK, failed extraction, renderer loss and disabled-during-launch each clean up
+ok 32 - missing ACK, failed extraction, renderer loss and disabled-during-launch each clean up
+  ---
+  duration_ms: 146.530292
+  type: 'test'
+  ...
+# Subtest: client deduplicates identical data and mirrors live queue, theme and clock both ways
+ok 33 - client deduplicates identical data and mirrors live queue, theme and clock both ways
+  ---
+  duration_ms: 41.307584
+  type: 'test'
+  ...
+# Subtest: web profile never contacts the native RPC even when systemPet is set
+ok 34 - web profile never contacts the native RPC even when systemPet is set
+  ---
+  duration_ms: 11.52075
+  type: 'test'
+  ...
+# Subtest: cancelling startup releases the role before the next renderer takes over
+ok 35 - cancelling startup releases the role before the next renderer takes over
+  ---
+  duration_ms: 0.909666
+  type: 'test'
+  ...
+# Subtest: a delayed pause cannot act on a new timer even when timing values are identical
+ok 36 - a delayed pause cannot act on a new timer even when timing values are identical
+  ---
+  duration_ms: 28.191792
+  type: 'test'
+  ...
+# Subtest: loss of an owner RPC stream shortens the lease and leaves no listeners
+ok 37 - loss of an owner RPC stream shortens the lease and leaves no listeners
+  ---
+  duration_ms: 2603.187625
+  type: 'test'
+  ...
+# Subtest: stopping a slow launch never opens a hidden process later
+ok 38 - stopping a slow launch never opens a hidden process later
+  ---
+  duration_ms: 37.895583
+  type: 'test'
+  ...
+# Subtest: keep companion clear of small, large and dynamically expanding editors after every drop
+ok 39 - keep companion clear of small, large and dynamically expanding editors after every drop
+  ---
+  duration_ms: 9.132791
+  type: 'test'
+  ...
+# Subtest: snap uses viewport coordinates, free move and keyboard nudge can override it
+ok 40 - snap uses viewport coordinates, free move and keyboard nudge can override it
+  ---
+  duration_ms: 0.126625
+  type: 'test'
+  ...
+# Subtest: all five heroes have pet responses and an available treat pose
+ok 41 - all five heroes have pet responses and an available treat pose
+  ---
+  duration_ms: 0.130292
+  type: 'test'
+  ...
+# Subtest: native pet transfer is a three-field allowlist, with safe team and auto defaults
+ok 42 - native pet transfer is a three-field allowlist, with safe team and auto defaults
+  ---
+  duration_ms: 1.610625
+  type: 'test'
+  ...
+# Subtest: v4 pet care is separate from v3 setup and the focus, photo and bookmark collections
+ok 43 - v4 pet care is separate from v3 setup and the focus, photo and bookmark collections
+  ---
+  duration_ms: 0.300875
+  type: 'test'
+  ...
+# Subtest: pet is an on-demand chunk with no input surveillance or external requests
+ok 44 - pet is an on-demand chunk with no input surveillance or external requests
+  ---
+  duration_ms: 0.92875
+  type: 'test'
+  ...
+# Subtest: configuration has versioned host entry and default settings
+ok 45 - configuration has versioned host entry and default settings
+  ---
+  duration_ms: 1.929667
+  type: 'test'
+  ...
+# Subtest: work, errors and manual unread are distinct
+ok 46 - work, errors and manual unread are distinct
+  ---
+  duration_ms: 0.081875
+  type: 'test'
+  ...
+# Subtest: phoebe sticker covers both modes and keeps contrast
+ok 47 - phoebe sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.433125
+  type: 'test'
+  ...
+# Subtest: phoebe sticker has all unique transparent assets and real previews
+ok 48 - phoebe sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 64.387084
+  type: 'test'
+  ...
+# Subtest: phoebe pixel covers both modes and keeps contrast
+ok 49 - phoebe pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.479166
+  type: 'test'
+  ...
+# Subtest: phoebe pixel has all unique transparent assets and real previews
+ok 50 - phoebe pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 45.143042
+  type: 'test'
+  ...
+# Subtest: nuo sticker covers both modes and keeps contrast
+ok 51 - nuo sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.329209
+  type: 'test'
+  ...
+# Subtest: nuo sticker has all unique transparent assets and real previews
+ok 52 - nuo sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 45.749459
+  type: 'test'
+  ...
+# Subtest: nuo pixel covers both modes and keeps contrast
+ok 53 - nuo pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.796667
+  type: 'test'
+  ...
+# Subtest: nuo pixel has all unique transparent assets and real previews
+ok 54 - nuo pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 38.256292
+  type: 'test'
+  ...
+# Subtest: ai sticker covers both modes and keeps contrast
+ok 55 - ai sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.31325
+  type: 'test'
+  ...
+# Subtest: ai sticker has all unique transparent assets and real previews
+ok 56 - ai sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 19.994416
+  type: 'test'
+  ...
+# Subtest: ai pixel covers both modes and keeps contrast
+ok 57 - ai pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.596875
+  type: 'test'
+  ...
+# Subtest: ai pixel has all unique transparent assets and real previews
+ok 58 - ai pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 18.810125
+  type: 'test'
+  ...
+# Subtest: yaya sticker covers both modes and keeps contrast
+ok 59 - yaya sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.360792
+  type: 'test'
+  ...
+# Subtest: yaya sticker has all unique transparent assets and real previews
+ok 60 - yaya sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 17.322375
+  type: 'test'
+  ...
+# Subtest: yaya pixel covers both modes and keeps contrast
+ok 61 - yaya pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.225459
+  type: 'test'
+  ...
+# Subtest: yaya pixel has all unique transparent assets and real previews
+ok 62 - yaya pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 14.449417
+  type: 'test'
+  ...
+# Subtest: xixi sticker covers both modes and keeps contrast
+ok 63 - xixi sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.216292
+  type: 'test'
+  ...
+# Subtest: xixi sticker has all unique transparent assets and real previews
+ok 64 - xixi sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 22.261375
+  type: 'test'
+  ...
+# Subtest: xixi pixel covers both modes and keeps contrast
+ok 65 - xixi pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.556375
+  type: 'test'
+  ...
+# Subtest: xixi pixel has all unique transparent assets and real previews
+ok 66 - xixi pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 15.962458
+  type: 'test'
+  ...
+# Subtest: trio sticker covers both modes and keeps contrast
+ok 67 - trio sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.209667
+  type: 'test'
+  ...
+# Subtest: trio sticker has all unique transparent assets and real previews
+ok 68 - trio sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 5.924833
+  type: 'test'
+  ...
+# Subtest: trio pixel covers both modes and keeps contrast
+ok 69 - trio pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.470542
+  type: 'test'
+  ...
+# Subtest: trio pixel has all unique transparent assets and real previews
+ok 70 - trio pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 4.8775
+  type: 'test'
+  ...
+# Subtest: quartet sticker covers both modes and keeps contrast
+ok 71 - quartet sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.191208
+  type: 'test'
+  ...
+# Subtest: quartet sticker has all unique transparent assets and real previews
+ok 72 - quartet sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 4.8075
+  type: 'test'
+  ...
+# Subtest: quartet pixel covers both modes and keeps contrast
+ok 73 - quartet pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.207583
+  type: 'test'
+  ...
+# Subtest: quartet pixel has all unique transparent assets and real previews
+ok 74 - quartet pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 7.005083
+  type: 'test'
+  ...
+# Subtest: quintet sticker covers both modes and keeps contrast
+ok 75 - quintet sticker covers both modes and keeps contrast
+  ---
+  duration_ms: 0.223208
+  type: 'test'
+  ...
+# Subtest: quintet sticker has all unique transparent assets and real previews
+ok 76 - quintet sticker has all unique transparent assets and real previews
+  ---
+  duration_ms: 4.645
+  type: 'test'
+  ...
+# Subtest: quintet pixel covers both modes and keeps contrast
+ok 77 - quintet pixel covers both modes and keeps contrast
+  ---
+  duration_ms: 0.170666
+  type: 'test'
+  ...
+# Subtest: quintet pixel has all unique transparent assets and real previews
+ok 78 - quintet pixel has all unique transparent assets and real previews
+  ---
+  duration_ms: 3.584875
+  type: 'test'
+  ...
+# Subtest: bundle uses a single reversible layer and all scoped slots
+ok 79 - bundle uses a single reversible layer and all scoped slots
+  ---
+  duration_ms: 13.14775
+  type: 'test'
+  ...
+# Subtest: every gallery option is accepted by the host and legacy preferences get the standard portrait
+ok 80 - every gallery option is accepted by the host and legacy preferences get the standard portrait
+  ---
+  duration_ms: 6.420334
+  type: 'test'
+  ...
+# Subtest: two styles ship different revisioned ornaments with no external image requests
+ok 81 - two styles ship different revisioned ornaments with no external image requests
+  ---
+  duration_ms: 1.285583
+  type: 'test'
+  ...
+# Subtest: legacy host config, independent choices and invalid values
+ok 82 - legacy host config, independent choices and invalid values
+  ---
+  duration_ms: 20.266334
+  type: 'test'
+  ...
+# Subtest: status routing and local day boundaries
+ok 83 - status routing and local day boundaries
+  ---
+  duration_ms: 0.41375
+  type: 'test'
+  ...
+# Subtest: content-addressed assets are complete and entry stays under 200kB
+ok 84 - content-addressed assets are complete and entry stays under 200kB
+  ---
+  duration_ms: 24.112584
+  type: 'test'
+  ...
+# Subtest: a refused write or transport failure keeps accepted settings and reports failure
+ok 85 - a refused write or transport failure keeps accepted settings and reports failure
+  ---
+  duration_ms: 17.520125
+  type: 'test'
+  ...
+# Subtest: missing portrait falls back once to the selected character with no request loop
+ok 86 - missing portrait falls back once to the selected character with no request loop
+  ---
+  duration_ms: 3.4885
+  type: 'test'
+  ...
+# Subtest: rapid picks collapse to the latest pending choice across both editors
+ok 87 - rapid picks collapse to the latest pending choice across both editors
+  ---
+  duration_ms: 4.683042
+  type: 'test'
+  ...
+# Subtest: no wrong portrait or theme is painted before host settings arrive
+ok 88 - no wrong portrait or theme is painted before host settings arrive
+  ---
+  duration_ms: 1.563042
+  type: 'test'
+  ...
+# Subtest: main panel can mount the lazy room including the retry effect dependencies
+ok 89 - main panel can mount the lazy room including the retry effect dependencies
+  ---
+  duration_ms: 3.276667
+  type: 'test'
+  ...
+# Subtest: cold rc.5 start waits for real host settings before consuming an overdue round
+ok 90 - cold rc.5 start waits for real host settings before consuming an overdue round
+  ---
+  duration_ms: 145.637292
+  type: 'test'
+  ...
+# Subtest: v3 looks gain only new portrait defaults; invalid v4 input never becomes a legacy import
+ok 91 - v3 looks gain only new portrait defaults; invalid v4 input never becomes a legacy import
+  ---
+  duration_ms: 1.740334
+  type: 'test'
+  ...
+# Subtest: legacy teams stay intact, five-person scenes have a line per role
+ok 92 - legacy teams stay intact, five-person scenes have a line per role
+  ---
+  duration_ms: 0.279375
+  type: 'test'
+  ...
+# Subtest: all 290 character assets and 24 field notes decode from hashed package files
+ok 93 - all 290 character assets and 24 field notes decode from hashed package files
+  ---
+  duration_ms: 1001.581625
+  type: 'test'
+  ...
+# Subtest: twenty stock prompts retain stable ids and provide four per companion
+ok 94 - twenty stock prompts retain stable ids and provide four per companion
+  ---
+  duration_ms: 1.412667
+  type: 'test'
+  ...
+# Subtest: 11 rc.5 slots retained and scripts reference only relative local resources
+ok 95 - 11 rc.5 slots retained and scripts reference only relative local resources
+  ---
+  duration_ms: 1.218666
+  type: 'test'
+  ...
+1..95
+# tests 95
+# suites 0
+# pass 95
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3032.393541
+
+> @local/dsh-theme-phoebe@4.1.0 prepack
+> node scripts/stage-native.mjs --check
+
+darwin QuintetPet.app/Contents/MacOS/QuintetPet d1aca74e49468859e42a8a524946231255d5779446b260aba55a7a49c3c58e1b 254 verified
+win32 QuintetPet.exe 5af2aa164bc3bd87fe603d56b7d07c86836d08088ae1eb377b1a7f60e10a97b7 1 verified

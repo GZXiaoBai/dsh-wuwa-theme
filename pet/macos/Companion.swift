@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
     private var settings = Preferences()
     private var panels: [Hero:FloatingPanel] = [:]
     private var speaker: Hero?
+    private var speakingStatus = false
     private var conversationIndex = 0
     private let words = Caption(frame: NSRect(x:0,y:0,width:238,height:78))
     private let caption = FloatingPanel(size:NSSize(width:238,height:78))
@@ -13,6 +14,16 @@ import UniformTypeIdentifiers
     private var picker: NSOpenPanel?
     private let defaults: UserDefaults
     private let testing: Bool
+    private let linked: Bool
+    private var hostState: LinkedState?
+    private var lastSeq = -1
+    private var ending = false
+    private var send: ([String:Any])->Void = HostPipe.send
+    private var localLayoutKey: String { "local-layout-v1" }
+    private struct LocalLayout: Codable {
+        let positions: [String:CGPoint]
+        let pinned, clickThrough: Bool
+    }
     private var hidden = false
     private let prefsKey = "companion-v1"
     private var active: [Hero] { Hero.allCases.filter(settings.cast.contains) }
@@ -20,11 +31,17 @@ import UniformTypeIdentifiers
         let list = NSScreen.screens.map { $0.visibleFrame.insetBy(dx:6,dy:6) }
         return list.isEmpty ? [CGRect(x:0,y:0,width:800,height:600)] : list
     }
-    init(defaults: UserDefaults = .standard, testing: Bool = false) {
+    init(defaults: UserDefaults = .standard, testing: Bool = false, linked: Bool = false) {
         self.defaults = defaults
         self.testing = testing
+        self.linked = linked
         super.init()
-        if let data = defaults.data(forKey:prefsKey), let p=try? JSONDecoder().decode(Preferences.self,from:data), !p.cast.isEmpty {
+        if linked {
+            if !testing,let data=defaults.data(forKey:localLayoutKey),
+                let p=try? JSONDecoder().decode(LocalLayout.self,from:data) {
+                settings.positions=p.positions;settings.pinned=p.pinned;settings.clickThrough=p.clickThrough
+            }
+        } else if let data = defaults.data(forKey:prefsKey), let p=try? JSONDecoder().decode(Preferences.self,from:data), !p.cast.isEmpty {
             settings = p
             if !p.cast.contains(p.selected) { settings.selected = active.first! }
         }
@@ -32,12 +49,12 @@ import UniformTypeIdentifiers
         caption.ignoresMouseEvents = true
     }
     func applicationDidFinishLaunching(_ notice: Notification) {
-        let item = NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
-        status = item
-        item.button?.image = NSImage(systemSymbolName:"pawprint.fill",accessibilityDescription:"鸣潮桌宠")
-        item.button?.toolTip = "鸣潮五重奏 · 左键摸头，拖动搬家，右键互动"
-        let menu = NSMenu()
-        menu.delegate = self; item.menu = menu
+        if linked {
+            HostPipe.start { [weak self] command in self?.accept(command) }
+            send(["type":"ready","v":1])
+            return
+        }
+        makeStatusItem()
         NSWorkspace.shared.notificationCenter.addObserver(self,selector:#selector(wake),name:NSWorkspace.didWakeNotification,object:nil)
         NotificationCenter.default.addObserver(self,selector:#selector(wake),name:.NSSystemClockDidChange,object:nil)
         arrange()
@@ -48,10 +65,68 @@ import UniformTypeIdentifiers
             }
         }
     }
+    private func makeStatusItem() {
+        guard !testing, status == nil else {return}
+        let item = NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
+        status = item
+        item.button?.image = NSImage(systemSymbolName:"pawprint.fill",accessibilityDescription:"鸣潮桌宠")
+        item.button?.toolTip = "鸣潮五重奏 · 左键摸头，拖动搬家，右键互动"
+        let menu = NSMenu()
+        menu.delegate = self; item.menu = menu
+    }
+    private func accept(_ command:HostCommand) {
+        guard linked && !ending else {return}
+        switch command {
+        case .stop:
+            ending=true
+            NSApp.terminate(nil)
+        case .recover:
+            if hostState != nil { recover() }
+        case .state(let seq,let state):
+            guard seq>lastSeq else {return}
+            let old=hostState
+            lastSeq=seq
+            if state != old {
+                hostState=state
+                settings.cast=Set(state.character.members)
+                if !settings.cast.contains(settings.selected) { settings.selected=state.character.members[0] }
+                settings.style=state.style
+                settings.size=state.size
+                settings.talk = !state.quiet
+                makeStatusItem()
+                status?.button?.image=NSImage(systemSymbolName:state.clock == nil ? "pawprint.fill":"timer",
+                                              accessibilityDescription:"鸣潮桌宠 · DSH 联动")
+                if state.dark != old?.dark {
+                    let appearance=NSAppearance(named:state.dark ? .darkAqua:.aqua)
+                    caption.appearance=appearance
+                    status?.menu?.appearance=appearance
+                    words.needsDisplay=true
+                }
+                if state.character != old?.character || state.size != old?.size {
+                    arrange()
+                } else {
+                    if (speakingStatus && old?.status != state.status) ||
+                        state.quiet || state.style != old?.style { clearCaption() }
+                    for h in active where h != speaker { showNormal(h) }
+                }
+                // A new event may update one short caption. Never claim success
+                // on idle, announce on launch, or react again to timer ticks.
+                if let old, state.status != old.status, !state.quiet, speaker == nil,
+                   let owner=state.status.owner, state.status != .typing {
+                    let h=settings.cast.contains(owner) ? owner : settings.selected
+                    let text=state.status == .ask ? "有件事等你确认。" :
+                        state.status == .mail ? "收到一封新消息。" : "这里好像不太对……"
+                    if !hidden { say(h,state.face(h),state.status.label,text);speakingStatus=true }
+                }
+            }
+            send(["type":"ack","seq":seq])
+        }
+    }
     func applicationWillTerminate(_ notice: Notification) {
         bell?.invalidate(); fade?.invalidate()
         NSWorkspace.shared.notificationCenter.removeObserver(self)
         NotificationCenter.default.removeObserver(self)
+        if let item=status { NSStatusBar.system.removeStatusItem(item) }
         save()
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -64,22 +139,36 @@ import UniformTypeIdentifiers
         if !expire() { schedule() }
     }
     private func save() {
+        if linked {
+            guard !testing,hostState != nil else {return}
+            // Only native window geometry and the two local display switches
+            // survive a linked child. Do not save DSH's clock or UI state.
+            let layout=LocalLayout(positions:settings.positions,pinned:settings.pinned,clickThrough:settings.clickThrough)
+            if let data=try? JSONEncoder().encode(layout) { defaults.set(data,forKey:localLayoutKey) }
+            return
+        }
         if let data=try? JSONEncoder().encode(settings) { defaults.set(data,forKey:prefsKey) }
     }
     private func portrait(_ hero: Hero) -> Portrait? { panels[hero]?.contentView as? Portrait }
     private func showNormal(_ hero: Hero) {
+        if let state=hostState {
+            portrait(hero)?.show(state.style,state.face(hero))
+            return
+        }
         let pose = settings.poses[hero.rawValue] ?? "hello"
         if let clock = settings.clock {
             portrait(hero)?.show(settings.style,clock.paused != nil ? "tea" : clock.isRest ? "nap" : "typing")
         } else { portrait(hero)?.show(settings.style,pose) }
     }
     private func clearCaption() {
+        speakingStatus=false
         fade?.invalidate();fade=nil
         caption.orderOut(nil)
         if let h=speaker { showNormal(h) }
         speaker=nil
     }
     private func arrange() {
+        guard !linked || hostState != nil else {return}
         clearCaption()
         let areas=screens
         let size=NSSize(width:settings.size.side,height:settings.size.side)
@@ -163,6 +252,7 @@ import UniformTypeIdentifiers
     }
     @objc private func reset() { clearCaption() }
     func react(_ hero: Hero,_ gesture: Gesture) {
+        guard settings.cast.contains(hero) else {return}
         settings.selected=hero
         let labels=["摸摸头","搬家中","已落地","小点心","喝口茶","歇一会","一起开工","今日彩蛋"]
         let face=gesture == .snack && hero == .xixi ? "work1" : gesture.face
@@ -220,8 +310,10 @@ import UniformTypeIdentifiers
     private enum Action {
         case solo(Hero), member(Hero), gather, art(Art), size(Size), pose(String), react(Gesture), reply
         case clock(Int,Bool), pause, end, notice, toggleTalk, pin, pass, hide, home, load, quit
+        case relay(LinkedAction)
     }
     func popup(_ h: Hero,_ event:NSEvent,_ view:NSView) {
+        guard settings.cast.contains(h) else {return}
         settings.selected=h
         let menu=NSMenu()
         populate(menu)
@@ -250,6 +342,32 @@ import UniformTypeIdentifiers
         if settings.clickThrough { add("恢复鼠标互动",.pass) }
         add("摸摸头",.react(.pat));add("投喂小点心",.react(.snack));add("一起喝茶",.react(.tea))
         add("听下一位接话",.reply)
+        if let state=hostState {
+            let team=sub("切换 DSH 搭档")
+            for person in LinkedCast.allCases {
+                add(person.label,.relay(.character(person)),state.character==person,to:team)
+            }
+            let look=sub("切换 DSH 外观")
+            for art in Art.allCases {add(art.display,.relay(.style(art)),state.style==art,to:look)}
+            look.addItem(.separator())
+            for size in Size.allCases {add(size.display,.relay(.size(size)),state.size==size,to:look)}
+            menu.addItem(.separator())
+            add("DSH · "+state.status.label+(state.quiet ? " · 安静" : ""))
+            if let timer=state.clock {
+                add(timer.label())
+                add(timer.paused ? "继续计时":"暂停计时",.relay(timer.paused ? .resume:.pause))
+            }
+            add("打开值班室",.relay(.desk))
+            add("打开专注钟",.relay(.focus))
+            add("打开观鸟手帐",.relay(.birds))
+            menu.addItem(.separator())
+            add("保持置顶",.pin,settings.pinned)
+            add("鼠标穿透",.pass,settings.clickThrough)
+            add("在主屏幕找回并排好",.home)
+            if !hidden {add("暂时隐藏",.hide)}
+            add("退出联动桌宠",.quit)
+            return
+        }
         let solo=sub("单人值班")
         let team=sub("同屏搭档 · \(active.count) 位")
         for hero in Hero.allCases {
@@ -293,7 +411,16 @@ import UniformTypeIdentifiers
     }
     private func perform(_ action:Action) {
         let h=settings.selected
+        if linked {
+            switch action {
+            case .react,.reply,.pin,.pass,.hide,.home,.quit,.relay:break
+            default:return
+            }
+        }
         switch action {
+        case .relay(let command):
+            if linked && !ending {send(command.payload)}
+            return
         case .solo(let p):
             settings.cast=[p];settings.selected=p;hidden=false
         case .member(let p):
@@ -338,7 +465,9 @@ import UniformTypeIdentifiers
         case .hide:hidden.toggle()
         case .home:recover();return
         case .load:importLook();return
-        case .quit:NSApp.terminate(nil);return
+        case .quit:
+            if linked && !ending { ending=true; send(["type":"quit"]) }
+            NSApp.terminate(nil);return
         }
         arrange()
     }
@@ -412,6 +541,49 @@ extension Companion {
         app.perform(.clock(5,true));app.perform(.end)
         precondition(app.settings.clock==nil)
         app.clearCaption()
+        checkHost(db)
         print("OK · \(seen) PNG / 5 non-activating panels / drag clamp / menu / preferences / timer / import")
+    }
+
+    private static func checkHost(_ db:UserDefaults) {
+        let before=db.data(forKey:"companion-v1")
+        let a=Companion(defaults:db,testing:true,linked:true)
+        var events=[[String:Any]]()
+        a.send={events.append($0)}
+        a.arrange()
+        precondition(a.panels.isEmpty)
+        var seq=0
+        for cast in LinkedCast.allCases {
+            for status in LinkedStatus.allCases {
+                for style in Art.allCases {
+                    seq+=1
+                    let state=LinkedState(character:cast,style:style,size:.small,status:status,quiet:false,dark:style == .pixel,clock:nil)
+                    a.accept(.state(seq,state))
+                    a.accept(.state(seq,state))
+                    precondition(events.count==seq && events.last?["seq"] as? Int == seq)
+                    precondition(a.panels.count==cast.members.count && a.settings.style==style)
+                    if status == .idle { precondition(a.speaker == nil) }
+                    if let h=status.owner,cast.members.contains(h) {precondition(state.face(h)==status.rawValue)}
+                }
+            }
+        }
+        let paused=LinkedTimer(kind:.work,paused:true,end:0,left:75000)
+        let state=LinkedState(character:.quintet,style:.pixel,size:.normal,status:.typing,quiet:true,dark:true,clock:paused)
+        a.accept(.state(seq+1,state))
+        precondition(!a.settings.talk && a.speaker==nil && state.face(.yaya)=="tea")
+        precondition(paused.label().contains("01:15"))
+        a.perform(.solo(.phoebe));a.perform(.clock(15,false));a.perform(.pause)
+        precondition(a.settings.cast.count==5 && a.settings.clock==nil && a.bell==nil)
+        let menu=NSMenu()
+        a.populate(menu)
+        let commands=menu.items+menu.items.flatMap { $0.submenu?.items ?? [] }
+        for (name,op) in [("西西","character"),("标准","size"),("手绘贴纸","style"),("打开值班室","desk"),
+                          ("打开观鸟手帐","birds"),("打开专注钟","focus"),("继续计时","resume")] {
+            a.select(commands.first(where:{$0.title==name})!)
+            precondition(events.last?["type"] as? String=="action" && events.last?["op"] as? String==op)
+        }
+        precondition(a.settings.cast.count==5 && a.settings.style == .pixel)
+        precondition(db.data(forKey:"companion-v1")==before)
+        print("OK · 80 live states / 8 casts / hidden until first frame / quiet / menu events / no local timer")
     }
 }

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>QuintetPet</AssemblyName>
-    <Version>4.0.0</Version>
+    <Version>4.1.0</Version>
     <Product>鸣潮五重奏 · 桌面陪伴</Product>
     <Description>五位搭档的本机桌宠</Description>
     <TargetFramework>net10.0-windows</TargetFramework>

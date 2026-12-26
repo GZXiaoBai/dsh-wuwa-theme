@@ -1,102 +1,88 @@
-<p align="center"><img src="docs/preview.webp" width="820" alt="菲比、糯糯、小爱、娅娅和西西的手帐与像素形象"></p>
+<h1 align="center">鸣潮五重奏 · 系统桌宠</h1>
 
-<h1 align="center">鸣潮五重奏 · 西西的观鸟手帐</h1>
-
-<p align="center">DeepSeek Harness 同人主题 · 5 位搭档 · 32 套外观 · 窗口桌宠与独立桌宠</p>
+<p align="center">DeepSeek Harness 主题插件 v4.1.0　·　macOS 与 Windows 共用一个安装包</p>
 
 <p align="center">
-  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/local-dsh-theme-phoebe-4.0.0.tgz"><strong>下载 DSH 主题 v4.0.0</strong></a>　·　
-  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/DSH-4.0.0-Pet-macOS-universal.zip"><strong>macOS 桌宠</strong></a>　·　
-  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/Quintet-Pet-4.0.0-windows-x64.zip"><strong>Windows 桌宠</strong></a>
+  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/local-dsh-theme-phoebe-4.1.0.tgz"><strong>下载 v4.1.0 一体化插件（97.3 MiB）</strong></a>　·　
+  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/tag/v4.1.0">版本说明</a>　·　
+  <a href="docs/v41-guide.md">安装与升级</a>　·　
+  <a href="docs/v41-gallery.md">联动实机图</a>
 </p>
 
-<p align="center">
-  <a href="docs/v4-upgrade.md">安装与升级</a>　·　
-  <a href="docs/v4-gallery.md">实机画廊</a>　·　
-  <a href="docs/v4-manual.md">使用手册</a>　·　
-  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/tag/v4.0.0">版本说明</a>
-</p>
+[![鸣潮五重奏 v4.1.0 系统桌宠联动示意，使用工坊实机界面与随包角色素材排版](output/v41/cover.webp)](docs/v41-gallery.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="output/v4/screens/quintet-sticker-dark.png">
-  <img src="output/v4/screens/quintet-sticker-light.png" width="100%" alt="五人一起入镜，西西举着相机。DeepSeek Harness 0.3.0-rc.5 桌面版实机截图">
-</picture>
+**切到编辑器写代码，桌面上的搭档也能告诉你 DSH 在忙什么。** 任务在跑，菲比敲起键盘。遇到需要你确认的操作，小爱会提醒你。右键桌宠就能切换 DSH 搭档、画风，或暂停当前专注。
 
-## 先选你想用的版本
+## 只装一次
 
-| 下载 | 适用场景 | 安装方式 |
-|---|---|---|
-| [**DSH 主题插件** · 9.0 MiB](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/local-dsh-theme-phoebe-4.0.0.tgz) | 主题、五人值班室、窗口桌宠、专注钟和观鸟手帐 | 在 Harness「插件 → 添加插件 → 安装第三方插件」选择原始 `.tgz`，不要解压 |
-| [**macOS 桌宠** · 23 MiB](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/DSH-4.0.0-Pet-macOS-universal.zip) | macOS 13+，Apple Silicon 与 Intel 通用 | 解压后打开「鸣潮五重奏桌宠.app」。[菜单栏与导入说明](pet/macos/README.md) |
-| [**Windows 桌宠** · 65 MiB](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/Quintet-Pet-4.0.0-windows-x64.zip) | Windows 10 / 11 x64，内含 .NET 运行时 | 完整解压后打开 `QuintetPet.exe`。[托盘与找回说明](pet/windows/README.md) |
+1. [下载 `local-dsh-theme-phoebe-4.1.0.tgz`](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/local-dsh-theme-phoebe-4.1.0.tgz)。在本机 DeepSeek Harness 桌面版打开「插件 → 添加插件 → 安装第三方插件」，选择原始 `.tgz`，保留压缩格式。
+2. 进入 **值班室 → 主题工坊 → 开启系统桌宠**。首次开启会校验并启动对应系统的随包程序。看到「已联动」后就可以切到其他软件。
+3. 选西西独自陪伴，或让三人、四人、五人同时出现。每位都能单独拖动。下次启动 DSH 会沿用开关，退出 DSH 时联动桌宠也会退出。
 
-**只想在 Harness 里用桌宠，下载第一份就够了。** 从旧版升级请先看[配置保留和回退方法](docs/v4-upgrade.md)。插件沿用原包名 `@local/dsh-theme-phoebe`，新装默认菲比，升级保留已有搭配。
+从 v4.0 升级时，请先退出旧的独立桌宠，保留原配置和客户端数据。沿用原包名 `@local/dsh-theme-phoebe`。新版无需另装桌宠、手动导入 JSON 或单独安装 .NET。首次安装插件依赖可能需要联网。[升级与找回说明](docs/v41-guide.md) · [校验和](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/SHA256SUMS.txt)
 
-两个独立桌宠都可以单独运行。macOS 版采用本地签名，未经 Apple 公证。Windows 版未签名，已跨编译和检查程序逻辑，尚未实机验证。下载后请核对 [SHA-256 校验和](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/SHA256SUMS.txt)，保留系统安全防护。
+## 实时联动，双向操作
 
-## 西西来值班了
+| 从 DSH 到桌面 | 从桌面回到 DSH |
+|---|---|
+| 切换角色、手帐或像素，桌宠同步换装。每日轮换也会跟随 | 右键角色，或打开菜单栏、托盘菜单，切换 DSH 搭档与画风 |
+| 切换明暗、角色大小或安静陪伴，桌面同步更新 | 可以为桌宠单独选择尺寸，也能找回位置、切换置顶和鼠标穿透 |
+| 专注、暂停、继续和休息使用同一轮计时 | 从桌宠暂停或继续当前计时，打开值班室、专注钟或观鸟手帐 |
+| 开启系统桌宠后，窗口桌宠自动收起 | 关闭联动会恢复原先的窗口桌宠设置 |
 
-在「值班室 → 主题工坊」切到 **西西 · 西格莉卡**，或让五人同框。原有四位单人主题、三人和四人合照都保留。手绘贴纸与像素冒险均跟随 Harness 明暗外观。
+### 五位搭档怎样接班
 
-| 手帐 · 橘子晴空 | 像素 · 符文夜航 |
+![手绘和像素状态示意，菲比工作、糯糯提示异常、小爱提醒确认与未读、娅娅陪伴专注](output/v41/states.webp)
+
+单人模式由当前角色回应所有状态。五人组里，菲比跟进任务，糯糯关注失败未读，小爱报信，娅娅陪伴计时，西西负责观鸟手帐。多个会话同时有动静时，按 **待确认 → 失败未读 → 运行中 → 普通未读** 的顺序显示一个最重要的状态。
+
+桌宠只接收外观、状态与计时数据。它不读取聊天正文、文件路径、屏幕或书签，不代替你审批或发送消息。需要安静时可关闭对白，保留表情。
+
+### 实机看变化
+
+| 西西 · 手绘贴纸 | 同一角色切换到像素 |
 |:---:|:---:|
-| [![西西手帐浅色首页](output/v4/screens/xixi-sticker-light.png)](output/v4/screens/xixi-sticker-light.png) | [![西西像素深色首页](output/v4/screens/xixi-pixel-dark.png)](output/v4/screens/xixi-pixel-dark.png) |
-| **五人 · 像素合影** | **五人 · 值班台** |
-| [![五人像素深色](output/v4/screens/quintet-pixel-dark.png)](output/v4/screens/quintet-pixel-dark.png) | [![五人手帐值班台](output/v4/screens/room-quintet-sticker-light.png)](output/v4/screens/room-quintet-sticker-light.png) |
+| [![西西手帐已联动](output/v41/host/desktop-linked.png)](output/v41/host/desktop-linked.png) | [![西西像素已联动](output/v41/host/desktop-changed.png)](output/v41/host/desktop-changed.png) |
+| **切换搭档 · 糯糯像素** | **五人同框 · 已联动** |
+| [![糯糯像素已联动](output/v41/host/desktop-role.png)](output/v41/host/desktop-role.png) | [![五人组已联动](output/v41/host/desktop-five.png)](output/v41/host/desktop-five.png) |
 
-[首页 32 款](output/v4/overview.webp) · [值班室 32 款](output/v4/room-overview.webp) · [逐张查看桌面与 Web 实机图](docs/v4-gallery.md) · [下载离线画廊](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.0.0/DSH-4.0.0-gallery.zip)
+以上为 macOS 上 DSH 0.3.0-rc.5 的主题工坊实拍。状态行在原生程序确认后更新。页首封面和角色状态图是使用随包素材制作的示意图。[查看工作、提醒和专注状态对照](docs/v41-gallery.md)
 
-## 让桌宠出来
+## 兼容性
 
-在「主题工坊」点 **让桌宠出来**。轻点摸头，连续点按会换表情，长按可以抱一抱。试着把她拖高、靠到边缘，或快速拖动后松手。桌宠会避开输入框，点「···」或右键可以打开口袋。
+| 使用环境 | 支持范围 |
+|---|---|
+| macOS 13+ · Apple Silicon / Intel | Universal 组件。Apple Silicon 已完成 rc.5 实机联动验证。Intel 已检查架构，未实机验证。组件采用本地签名，未经 Apple 公证 |
+| Windows 10 / 11 x64 | 内置自包含运行时。构建和通信协议已验证，程序未签名，Windows 原生窗口、托盘和鼠标行为尚待实机验证 |
+| Web | 继续使用窗口内桌宠。浏览器不能启动宿主机器上的系统桌宠 |
 
-| 窗口桌宠 · 投喂、切换搭档和画风 | 喊大家 · 叫上另外四位来合影 |
+建议使用本机 DSH 0.3.0-rc.5。下载前请确认来源并核对 [SHA-256](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/SHA256SUMS.txt)。遇到系统安全策略拦截时可使用窗口桌宠。[完整验收范围](docs/v41-report.md) · [安装和退出记录](docs/v41-host.md)
+
+## 值班室、主题与收藏
+
+| 西西 · 橘子晴空 | 五人组 · 像素冒险 |
 |:---:|:---:|
-| ![窗口桌宠互动菜单](output/v4/host/desktop-pet-menu.png) | ![五人聚到桌宠的位置](output/v4/host/desktop-pet-party.png) |
+| ![西西](output/v4/screens/xixi-sticker-light.png) | ![五人像素](output/v4/screens/quintet-pixel-dark.png) |
 
-想让搭档浮在其他软件上方，可以另外打开原生桌宠。它支持五人同屏、分别拖动、置顶和鼠标穿透。在 DSH 桌宠口袋点「导出外观」，再从原生版的菜单导入 `Quintet-Pet.json`。文件只带角色、画风和大小。
+- 在值班室筛选会话、返回原对话。窗口桌宠支持摸头、长按拥抱、拖动、喂食和亲密度。
+- 每完成一轮 DSH 专注，西西收下一张插画，首批 12 个题材集齐前不重复。所有照片共用一条明日书签，导出图片只含正面。
+- 32 套外观、290 张角色形象、24 张观鸟插画、24 枚纪念章、200 句对白、20 个提示词模板和 8 套个人搭配。
 
-## 每轮专注，收一张相片
+[主题画廊（v4.0）](docs/v4-gallery.md) · [工作台功能手册（v4.0）](docs/v4-manual.md) · [美术来源](docs/v4-art.md)
 
-不论哪位搭档陪你，完成一轮 **DSH 专注** 后，西西就会收下一张插画。首批 12 个题材在集齐前不重复。运气好的时候，她能拍到一只鸟，运气差的时候，只剩一截尾巴。
+## 从源码构建
 
-| 观鸟手帐 | 观鸟图鉴 · 手帐与像素 |
-|:---:|:---:|
-| ![专注后收到蒲公英绒毛](output/v4/host/final-photo.png) | [![十二个题材的双画风插画](output/v4/birds.webp)](output/v4/birds.webp) |
-
-翻到背面，写一句明天从哪里继续。所有相片共用一条**明日书签**，新一轮专注不会覆盖它。相片来自包内插画，不会截取屏幕。导出 PNG 只带正面。原生桌宠使用独立计时，不读取 DSH 会话，也不会向手帐发放相片。
-
-## 五人值班室还可以做什么
-
-- **会话队列**　菲比关注运行中的任务，糯糯标出失败，小爱区分待处理和未读消息。按工作区或标题筛选，点一行回到原会话，审批由你决定。
-- **专注记录**　娅娅帮你计时。选择 15、25、50 分钟或自定义时长，查看近七天记录，保存专注纪念卡。
-- **提示词工具箱**　20 个可编辑模板。西西新增明日接续、观察现象、整理线索和收工留档。可插入当前草稿，支持撤销，不自动发送。
-- **星海纪念册**　290 张可选形象、24 枚纪念章和 200 句预制对白。另有 24 张观鸟插画。
-- **主题工坊**　固定值班、每日轮换或收藏随机。调整强调色、装饰浓度和阅读模式，保存最多 8 套搭配，支持 v3 与 v4 外观 JSON。
-
-<details>
-<summary>展开查看西西的 50 张表情与 16 张五人合照</summary>
-
-![西西的手帐和像素表情](output/v4/xixi.webp)
-
-![五人合影](output/v4/quintet.webp)
-
-</details>
-
-## 兼容性与开发
-
-在 macOS Apple Silicon 的 DeepSeek Harness 0.3.0-rc.5 桌面版和 Web 验证，另做了 rc.3 基础回归。窗口桌宠与两款独立桌宠的测试范围见[验收报告](docs/v4-report.md)。
-
-使用 Node.js 22 和 npm，在仓库根目录运行以下命令。
+GitHub 自动生成的 Source code 供开发使用，未包含 `native-runtime`。正常安装只需上方的 `.tgz`。从源码构建双平台组件，需要 Node.js 22、npm、macOS、Xcode Command Line Tools 和 .NET 10 SDK。
 
 ```sh
 npm ci
+npm run native:build
 npm run release
 ```
 
-构建产物在 `dist/`。主题直接使用随仓库提供的 WebP。修改 `src/` 与 `catalog.js` 后，可分别运行 `npm run build` 和 `npm test`。请勿直接编辑生成的 `client*.js`。
+也可以在校验本项目发布的插件包后，复用其中的 `package/native-runtime` 目录。将它放在项目根目录下的 `native-runtime/`，再执行 `npm ci` 和 `npm run release`。预打包检查将核对两个平台的组件。输出位于 `dist/`。
 
-[macOS 构建脚本](scripts/build-pet-mac.sh) · [Windows 构建脚本](scripts/build-pet-win.sh) · [美术来源和出图说明](docs/v4-art.md) · [v3 历史说明](docs/v3-manual.md)
+[联动协议](pet/protocol.md) · [macOS 原生端](pet/macos/README.md) · [Windows 原生端](pet/windows/README.md) · [联动预览生成脚本](scripts/preview-v41.mjs)
 
 ## 说明与致谢
 

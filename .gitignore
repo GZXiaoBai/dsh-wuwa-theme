@@ -20,3 +20,6 @@ node_modules/
 /output/v4/host/previews/
 /output/v4/host/previews-desktop/
 /output/v4/host/preview-*-matrix.json
+
+# Platform builds staged for the combined npm distribution
+/native-runtime/

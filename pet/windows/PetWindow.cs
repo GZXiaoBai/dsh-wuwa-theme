@@ -20,7 +20,7 @@ internal sealed class PetWindow : Form
     bool ready;
     bool painting;
     float ScaleFactor=>DeviceDpi/96f;
-    string LocationKey=>(app.State.Together?"group:":"solo:")+partner.Key;
+    string LocationKey=>(app.Linked!=null?app.Count+":":app.State.Together?"group:":"solo:")+partner.Key;
     bool IsWorking=>app.State.Timer?.Hero==partner.Key;
 
     [StructLayout(LayoutKind.Sequential,Pack=1)]
@@ -72,7 +72,7 @@ internal sealed class PetWindow : Form
         var state=app.State;
         var startSize=Artwork.Extent(state.Look,ScaleFactor);
         var p=!dock&&state.Positions.TryGetValue(LocationKey,out var saved)
-            ? saved:QuintetPet.Anchor.Dock(area,startSize.Width,startSize.Height,state.Together?Array.IndexOf(Partner.All,partner):0,state.Together);
+            ? saved:QuintetPet.Anchor.Dock(area,startSize.Width,startSize.Height,state.Together?Array.IndexOf(Partner.All,partner):0,app.Count);
         var work=Screen.FromRectangle(new Rectangle(new Point(p.X,p.Y),startSize)).WorkingArea;
         var dest=QuintetPet.Anchor.Fit(work,startSize.Width,startSize.Height,p);
         Bounds=new(dest.X,dest.Y,startSize.Width,startSize.Height);
@@ -123,16 +123,20 @@ internal sealed class PetWindow : Form
         try{
             var settings=app.State;
             var active=IsWorking?settings.Timer:null;
-            string normal=active==null?settings.Pose(partner):active.Rest?"tea":active.Left!=null?"book":partner.FocusPose;
+            var linked=app.Linked;
+            string normal=linked?.Pose(partner,DateTime.Now.Hour)??
+                (active==null?settings.Pose(partner):active.Rest?"tea":active.Left!=null?"book":partner.FocusPose);
             var key=dragged?"gasp":pose??normal;
             string cache=settings.Look.Style+":"+key;
             if(cache!=CurrentKey||portrait==null){
                 var next=Artwork.Load(partner,settings.Look.Style,key);
                 portrait?.Dispose();portrait=next;CurrentKey=cache;
             }
-            string? clock=active==null?null:(active.Left!=null?"暂停":active.Rest?"休息":"专注")+"  "+active.Stamp(PetApplication.Now);
+            long now=PetApplication.Now;
+            string? clock=active==null?null:linked!=null&&active.Remaining(now)==0?"等待 DSH 更新":
+                (active.Left!=null?"暂停":active.Rest?"休息":"专注")+"  "+active.Stamp(now);
             var caption=dragged?partner.Lines[3]:line;
-            using var bitmap=Artwork.Frame(partner,settings.Look,ScaleFactor,portrait,settings.Quiet?null:caption,clock);
+            using var bitmap=Artwork.Frame(partner,settings.Look,ScaleFactor,portrait,settings.Quiet?null:caption,clock,linked?.Dark==true);
             var size=bitmap.Size;Point dst=Location,src=Point.Empty;
             var blend=new Blend{Opacity=255,Format=1};
             IntPtr dc=CreateCompatibleDC(IntPtr.Zero),h=IntPtr.Zero,prior=IntPtr.Zero;

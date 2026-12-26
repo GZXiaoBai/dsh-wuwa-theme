@@ -1,0 +1,29 @@
+{
+  "initial": {
+    "processes": 1,
+    "copies": 1
+  },
+  "afterShutdown": {
+    "processes": 0,
+    "copies": 0
+  },
+  "disabled": {
+    "processes": 0,
+    "copies": 0
+  },
+  "beforeRendererReady": {
+    "processes": 0,
+    "copies": 0
+  },
+  "afterRendererReady": {
+    "signedState": "\u4e94\u4eba\u7ec4 \u00b7 \u624b\u5e10 \u00b7 \u6d45\u8272 \u00b7 \u7a7a\u95f2",
+    "copies": 1
+  },
+  "reenabled": {
+    "copies": 1
+  },
+  "uninstalled": {
+    "processes": 0,
+    "copies": 0
+  }
+}

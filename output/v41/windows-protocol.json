@@ -1,0 +1,11 @@
+{
+  "target": "win-x64",
+  "buildPlatform": "darwin",
+  "uiTested": false,
+  "packageSHA256": "fe0f94692d95e010180dc0ee70f4731b19405722fb164fc3184c5b04b3222a98",
+  "binarySHA256": "5af2aa164bc3bd87fe603d56b7d07c86836d08088ae1eb377b1a7f60e10a97b7",
+  "check": "PASS: 313 platform-independent assertions. Windows UI is not exercised.\nPASS: 819 total checks including PE and embedded resources. No Windows process launched.\nPASS: 1311 assertions including linked state, acknowledgements and closed action vocabulary.",
+  "probe": "PASS: child_process.spawn probe, partial and invalid frames, stop and EOF exit.",
+  "confirmed": 720,
+  "exit": 0
+}

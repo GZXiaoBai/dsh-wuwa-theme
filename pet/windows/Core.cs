@@ -40,9 +40,8 @@ internal sealed record Anchor(int X,int Y)
     public static Anchor Fit(Rectangle area,int width,int height,Anchor pos) => new(
         Math.Clamp(pos.X,area.Left,Math.Max(area.Left,area.Right-width)),
         Math.Clamp(pos.Y,area.Top,Math.Max(area.Top,area.Bottom-height)));
-    public static Anchor Dock(Rectangle area,int width,int height,int index,bool group)
+    public static Anchor Dock(Rectangle area,int width,int height,int index,int count)
     {
-        int count=group ? Partner.All.Length : 1;
         int step=Math.Min(width,Math.Max(0,(area.Width-width-12)/Math.Max(1,count-1)));
         int right=area.Right-width-8;
         return Fit(area,width,height,new(right-(count-index-1)*step,area.Bottom-height-8));

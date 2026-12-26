@@ -7,7 +7,7 @@ import {blankLocal,projectLocal,restoreLocal,clearLocal} from '../src/duty/model
 const read=file=>readFileSync(file,'utf8')
 const {safePlace,drop,voice,treats}=vm.runInNewContext(read('src/lazy/pet.js')+';({safePlace,drop,voice,treats})')
 const adapter=read('src/duty/entry.js')
-const start=adapter.indexOf('function petAppearance'),end=adapter.indexOf('const api=',start)
+const start=adapter.indexOf('function petAppearance'),end=adapter.indexOf('const nativePet=',start)
 let payload
 const {petAppearance,exportPet}=vm.runInNewContext(adapter.slice(start,end)+';({petAppearance,exportPet})',{
   solo,styles,Blob,document:{createElement:()=>({click(){}})},URL:{createObjectURL:x=>{payload=x}},setTimeout(){}

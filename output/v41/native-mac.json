@@ -1,0 +1,23 @@
+{
+  "version": "4.1.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "hidden": true,
+  "source": "packed",
+  "binarySHA256": "d1aca74e49468859e42a8a524946231255d5779446b260aba55a7a49c3c58e1b",
+  "packageSHA256": "fe0f94692d95e010180dc0ee70f4731b19405722fb164fc3184c5b04b3222a98",
+  "checksumRejection": true,
+  "hiddenAppKitSelfTest": [
+    "OK · 80 live states / 8 casts / hidden until first frame / quiet / menu events / no local timer",
+    "OK · 250 PNG / 5 non-activating panels / drag clamp / menu / preferences / timer / import"
+  ],
+  "matrixCases": 800,
+  "queuedClockAckPreserved": true,
+  "recoverThenAck": true,
+  "hostSyntheticMenuCases": 8,
+  "stopAcks": 802,
+  "eof": true,
+  "totalAcks": 804,
+  "cleanExits": 3,
+  "cleaned": true
+}

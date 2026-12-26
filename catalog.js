@@ -39,16 +39,16 @@ export function collection(ch){
   return isTeam(ch)?(ch==='trio'?groups:[...groups,...shifts]):[...faces,...workKeys]
 }
 function features(){return {
-  room:true,pet:false,journal:true,clock:true,toolbox:true,collect:true,alerts:'important',rotation:'fixed',accent:'original',customColor:'#2859A1',
+  room:true,pet:false,systemPet:false,systemSize:'auto',systemQuiet:false,journal:true,clock:true,toolbox:true,collect:true,alerts:'important',rotation:'fixed',accent:'original',customColor:'#2859A1',
   portraitSize:'normal',texture:'theme',avatars:true,props:true,bubbles:true,icons:true,windows:true,companion:true,reading:false,
 }}
 export const choices={
-  character:cast,style:styles,density:['rich','normal','quiet'],rotation:['fixed','daily','random'],alerts:['all','important','off'],
+  character:cast,style:styles,systemSize:['auto','small','normal','large'],density:['rich','normal','quiet'],rotation:['fixed','daily','random'],alerts:['all','important','off'],
   portraitSize:['small','normal','large'],texture:['theme','none','dots','grid'],
   accent:['original','ocean','rose','mint','amber','violet','custom'],
   ...Object.fromEntries(cast.map(ch=>[portraitField[ch],collection(ch)]))
 }
-export const lookKeys=Object.keys(defaults).filter(k=>!['room','clock','toolbox','collect','alerts','journal','pet'].includes(k))
+export const lookKeys=Object.keys(defaults).filter(k=>!['room','clock','toolbox','collect','alerts','journal','pet','systemPet','systemSize','systemQuiet'].includes(k))
 const newPortraits=['xixiPortrait','quintetPortrait']
 const oldKeys=lookKeys.filter(k=>!newPortraits.includes(k))
 export function legacyLook(p){

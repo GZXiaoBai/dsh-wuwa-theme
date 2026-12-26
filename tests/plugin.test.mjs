@@ -144,7 +144,7 @@ test('content-addressed assets are complete and entry stays under 200kB',()=>{
   const entry=read('client.js','utf8')
   assert.ok(Buffer.byteLength(entry)<200000)
   assert.equal(pkg.exports['./assets/*'],'./lib/assets/*')
-  assert.equal(pkg.version,'4.0.0')
+  assert.equal(pkg.version,'4.1.0')
   assert.ok(pkg.files.includes('lib/assets'))
   assert.doesNotMatch(entry,/data:image\//)
   const files=readdirSync('lib/assets')

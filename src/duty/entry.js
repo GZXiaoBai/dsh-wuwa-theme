@@ -135,7 +135,9 @@
     a.href=file;a.download='Quintet-Pet.json';a.click()
     setTimeout(()=>URL.revokeObjectURL(file),30000)
   }
-  const api={petAppearance,exportPet,birdUrl,legacyLook,React,h,btn,pic,url,duty,local,useSignal,useLocal,useDisplay,useEditor,useTick,Lazy,Panel,load,
+  const nativePet=systemBridge(ctx,window,snapshot,subscribe,options,effective,local,duty,commit)
+  ctx.effect(()=>nativePet.start())
+  const api={nativePet,petAppearance,exportPet,birdUrl,legacyLook,React,h,btn,pic,url,duty,local,useSignal,useLocal,useDisplay,useEditor,useTick,Lazy,Panel,load,
     defaults,cast,castName,captions,styles,solo,collection,portraitField,selected,groups,workKeys,shifts,isTeam,dayKey,
     medalList,toggleStar,earn,clearLocal,displayTime,remaining,parseLook,lookOf,insertTemplate,
     translate:ctx.locale.bind(id),back:()=>ctx.layout.selectPanel(null)}
@@ -148,7 +150,7 @@
       instance?.unmount();instance=null;host?.remove();host=null
     }
     function syncPet(){
-      const enabled=!pendingConfig(snapshot())&&!!options().pet
+      const enabled=!pendingConfig(snapshot())&&!!options().pet&&!['linked','starting','follower'].includes(nativePet.link.get().phase)
       if(closed||enabled===wanted)return
       wanted=enabled
       if(!enabled){queueMicrotask(()=>{if(!wanted)dispose()});return}
@@ -167,9 +169,9 @@
         duty.announce('oops','桌宠未加载，请关闭再开启')
       })
     }
-    const off=subscribe(syncPet)
+    const off=subscribe(syncPet),offPet=nativePet.link.subscribe(syncPet)
     syncPet()
-    return ()=>{closed=true;off();dispose()}
+    return ()=>{closed=true;off();offPet();dispose()}
   })
   slot('main',{key:'phoebe-duty',locale:id},Room)
   ctx.effect(()=>{

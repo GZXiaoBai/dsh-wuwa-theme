@@ -62,7 +62,7 @@ internal static class Artwork
     public static Size Extent(Look look,float scale) => new(
         (int)Math.Ceiling(Math.Max(202*scale,look.Target*scale+50)),
         (int)Math.Ceiling((look.Target+100)*scale+50));
-    public static Bitmap Frame(Partner p,Look look,float scale,Bitmap portrait,string? phrase,string? clock)
+    public static Bitmap Frame(Partner p,Look look,float scale,Bitmap portrait,string? phrase,string? clock,bool dark)
     {
         var size=Extent(look,scale);
         var b=new Bitmap(size.Width,size.Height,PixelFormat.Format32bppPArgb);
@@ -70,18 +70,20 @@ internal static class Artwork
         g.Clear(Color.Transparent);
         bool pixel=look.Style=="pixel";
         var accent=ColorTranslator.FromHtml(p.Accent);
+        var paper=dark?Color.FromArgb(35,38,61):Cream;
+        var ink=dark?Cream:Ink;
         g.SmoothingMode=pixel?SmoothingMode.None:SmoothingMode.AntiAlias;
         int side=(int)Math.Round(look.Target*scale),center=size.Width/2;
         DrawPet(g,portrait,new(center,(int)(65*scale)+25+side/2),side,pixel);
         if(!string.IsNullOrWhiteSpace(phrase)){
             const int w=196;
             var rect=new RectangleF(center-w*scale/2,2*scale,w*scale,55*scale);
-            Shape(g,rect,pixel?0:14*scale,Cream,accent,2*scale);
-            Label(g,phrase,new(rect.X+8*scale,rect.Y+3*scale,rect.Width-16*scale,rect.Height-6*scale),14*scale,Ink,true);
+            Shape(g,rect,pixel?0:14*scale,paper,dark?Color.Thistle:accent,2*scale);
+            Label(g,phrase,new(rect.X+8*scale,rect.Y+3*scale,rect.Width-16*scale,rect.Height-6*scale),14*scale,ink,true);
         }
         if(clock!=null){
             var rect=new RectangleF(center-60*scale,size.Height-32*scale,120*scale,28*scale);
-            Shape(g,rect,pixel?0:12*scale,accent,Cream,2*scale);
+            Shape(g,rect,pixel?0:12*scale,dark?paper:accent,dark?Color.Thistle:Cream,2*scale);
             Label(g,clock,rect,13*scale,Color.White,true);
         }
         return b;

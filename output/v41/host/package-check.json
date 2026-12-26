@@ -1,0 +1,21 @@
+{
+  "package": "local-dsh-theme-phoebe-4.1.0.tgz",
+  "sha256": "fe0f94692d95e010180dc0ee70f4731b19405722fb164fc3184c5b04b3222a98",
+  "bytes": 102030679,
+  "targets": {
+    "desktop": {
+      "total": 708,
+      "difference": 0,
+      "scripts": 12,
+      "nativeFiles": 260,
+      "unpackedBytes": 108437641
+    },
+    "web": {
+      "total": 708,
+      "difference": 0,
+      "scripts": 12,
+      "nativeFiles": 260,
+      "unpackedBytes": 108437641
+    }
+  }
+}
