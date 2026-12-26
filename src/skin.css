@@ -48,7 +48,6 @@ body[data-phoebe] [data-slot="sidebar"] [class*="_newSessionRow"] {align-items:c
 .pb-row {width:20px;height:20px}
 
 body[data-phoebe] [data-slot="sidebar"] button[class$="_newSession"] {box-shadow:0 2px var(--pb-shade);border:1px solid var(--pb-rim);font-weight:600;color:var(--pb-blue)}
-body[data-phoebe] [data-row-key][class*="_selected"] {background:var(--pb-active);color:var(--pb-ink);box-shadow:inset 3px 0 var(--pb-edge)}
 body[data-phoebe] [data-sidebar-workspace-header] {color:var(--pb-muted)}
 body[data-phoebe] [data-composer-card] {box-sizing:border-box;border:1.5px solid var(--pb-rim);box-shadow:var(--pb-frame);background:var(--pb-card)}
 body[data-phoebe] [data-composer-card]:focus-within {border-color:var(--pb-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--pb-blue) 15%,transparent),var(--pb-frame)}
@@ -112,10 +111,13 @@ body[data-phoebe=pixel] [data-composer-card] button[class*="_primary"] {box-shad
 [data-phoebe=pixel][data-pb-scenery] .pb-head {aspect-ratio:96/68}
 [data-phoebe=pixel] .pb-side {width:48px;height:48px}
 [data-phoebe=pixel] .pb-hero {filter:none}
-[data-phoebe=pixel] [data-composer-card] button[class*="_primary"] svg:not([data-icon]):has(>path:only-child) {
-  background:currentColor;clip-path:polygon(40% 0,60% 0,60% 14%,74% 14%,74% 27%,87% 27%,87% 40%,100% 40%,100% 57%,75% 57%,75% 44%,60% 44%,60% 100%,40% 100%,40% 44%,25% 44%,25% 57%,0 57%,0 40%,13% 40%,13% 27%,26% 27%,26% 14%,40% 14%);
+/* rc.3–5 share one button across four actions. Only reshape the known send
+   glyph. Unknown icons, retry, loading, stop and forced colors stay native. */
+@media (forced-colors:none){
+  body[data-phoebe=pixel]:not([data-pb-off~=icons]) [data-composer-card] button[aria-busy=false]:not([data-sending]) > svg[viewBox="0 0 16 16"]:not([data-icon],[class]) > path:only-child[fill=currentColor][d^="M8.3125 0.980183C8.66767"] {
+    d:path("M6 0h4v2h2v2h2v2h2v3h-4V7h-2v9H6V7H4v2H0V6h2V4h2V2h2Z");
+  }
 }
-[data-phoebe=pixel] [data-composer-card] button[class*="_primary"] svg:not([data-icon])>path:only-child {visibility:hidden}
 @media(max-height:640px){.pb-desk{display:none}}
 @media(prefers-reduced-motion:no-preference){
  [data-pb-motion] :is(.pb-says,.pb-config button,[data-composer-card]){transition:box-shadow .16s ease,border-color .16s ease}
@@ -128,7 +130,7 @@ body[data-phoebe=pixel] [data-composer-card] button[class*="_primary"] {box-shad
 [data-phoebe] [data-approval-key] {border-radius:var(--dsw-radius-lg);box-shadow:var(--pb-frame)}
 [data-phoebe] [data-terminal-banner] {background-color:var(--pb-panel);border-bottom:1px solid var(--pb-line)}
 [data-phoebe] [data-terminal-output] {background-color:var(--pb-code)}
-[data-phoebe] [data-chat-node-key] [data-tool]:not([data-error]):hover {background-color:var(--dsw-alias-interactive-bg-hover)}
+[data-phoebe] [data-chat-node-key] :is([data-tool],[data-sample=bash]):not([data-state=error],[data-state=stopped]):hover {background-color:var(--dsw-alias-interactive-bg-hover)}
 [data-phoebe] [data-chat-node-key] [data-inspect][data-compact] {border-radius:var(--dsw-radius-sm)}
 [data-phoebe=pixel] [class$="_toast"] {border-inline-start:4px solid var(--pb-gold)}
 [data-phoebe=pixel] [data-chat-flow-kind=turn-tail] {border-top:2px dashed var(--pb-line);padding-top:6px}
@@ -139,7 +141,6 @@ body[data-phoebe=pixel] [data-composer-card] button[class*="_primary"] {box-shad
 
 [data-phoebe] [data-composer-card] button[class*="_primary"]:disabled {opacity:1}
 body[data-phoebe=pixel][data-ds-dark-theme] [data-composer-card]:not(:focus-within) {border-color:var(--pb-line)}
-body[data-phoebe=pixel][data-ds-dark-theme] [data-row-key][class*="_selected"] {box-shadow:inset 4px 0 var(--pb-gold)}
 body[data-phoebe=pixel][data-ds-dark-theme] .pb-says:before {color:var(--pb-gold)}
 [data-phoebe] .pb-says {overflow-wrap:anywhere}
 @media(forced-colors:active){

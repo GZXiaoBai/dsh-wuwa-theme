@@ -1,5 +1,13 @@
 // Drawn at 16 units for the actual sidebar icon seats.
 const icons = {
+  fieldbook:[
+    '<path fill="#BFA5F2" d="M1 4Q1 2 3 2h3l2 2h5q2 0 2 2v6H1z"/><path fill="#FFA24E" d="M1 7l14-1-1 7H2z"/><path fill="#fff8d7" d="M8 7L10 10L8 13L6 10Z"/>',
+    '<path fill="#37284F" d="M0 2h7v1h2v1h7v10H0z"/><path fill="#BF99F7" d="M1 3h5v1h2v1h7v2H1z"/><path fill="#FFA141" d="M1 7h14v6H1z"/><path fill="#FFFADD" d="M7 7h2v2h2v1H9v2H7v-2H5V9h2z"/>'
+  ],
+  archive:[
+    '<path fill="#89A7E1" d="M1 4Q1 2 3 2h3l2 2h5q2 0 2 2v6H1z"/><path fill="#FFF7E4" d="M1 7l14-1-1 7H2z"/><path fill="#ff9564" d="M10 6.5v5l1.7-1 1.7 1V6.2Z"/>',
+    '<path fill="#37284F" d="M0 2h7v1h2v1h7v10H0z"/><path fill="#89A7E1" d="M1 3h5v1h2v1h7v2H1z"/><path fill="#FFF7E4" d="M1 7h14v6H1z"/><path fill="#FF7646" d="M10 6h3v6h-1v-1h-1v1h-1z"/>'
+  ],
   folder:[
     '<path fill="#FFCD60" d="M1 4Q1 2 3 2h3l2 2h5q2 0 2 2v6q0 2-2 2H3q-2 0-2-2z"/><path fill="#FFE8A7" d="M1 7l14-1-1 7H2z"/><path d="m7 10 1 1 2-2"/>',
     '<path fill="#35406B" d="M0 2h7v1h2v1h7v10H0z"/><path fill="#E99F39" d="M1 3h5v1h2v1h7v8H1z"/><path fill="#FFE085" d="M1 7h14v5H1z"/><path fill="#fff" d="M1 7h14v1H1z"/>'
@@ -23,9 +31,12 @@ const icons = {
 }
 export function iconStyles(){
   const ids={folder:['folder-open','folder-close'],clock:['clock-outline'],plugin:['plugin-pinwheel-outline'],terminal:['terminal-outline'],pin:['pin-fill']}
-  return ['sticker','pixel'].map((skin,i)=>Object.entries(ids).map(([name,prefixes])=>{
+  const variables=['sticker','pixel'].map((skin,i)=>'body[data-phoebe='+skin+']{'+Object.keys(icons).map(name=>{
     const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" '+(i?'shape-rendering="crispEdges"':'stroke="#34405D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" fill="none"')+'>'+icons[name][i]+'</svg>'
-    const sel='body:not([data-pb-off~=icons])[data-phoebe="'+skin+'"] :is([data-slot="sidebar"],[data-dockkit-pane],[class*="_heroWorkspaceRow"]) :is('+prefixes.map(p=>'svg[data-icon^="dsw-icon-'+p+'"]').join(',')+')'
-    return sel+'{background:center/contain no-repeat url("data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')+'")}'+sel+'>use{visibility:hidden}'
-  }).join('')).join('')
+    return '--pb-icon-'+name+':url("data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')+'");'
+  }).join('')+'}').join('')
+  const area='body:not([data-pb-off~=icons])[data-phoebe] :is([data-slot="sidebar"],[data-dockkit-pane],[class*="_heroWorkspaceRow"]) '
+  const select=prefixes=>':is('+prefixes.map(p=>'svg[data-icon^="dsw-icon-'+p+'"]').join(',')+')'
+  return variables+Object.entries(ids).map(([name,prefixes])=>area+select(prefixes)+'{background:center/contain no-repeat var(--pb-seat-'+name+',var(--pb-icon-'+name+'))}').join('')
+    +area+select(Object.values(ids).flat())+'>use{visibility:hidden}'
 }

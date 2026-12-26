@@ -7,7 +7,7 @@ export function signal(initial){
 export function dutyRuntime(ctx,local,options,env){
   const sessions=ctx.sessions.list,workspaces=ctx.workspaces.list,status=ctx.uiSession.sessionStatus
   const queue=signal([]),notice=signal(null),calendar=signal(dayKey()),tab=signal('desk')
-  const starts=new Map(),waiting=new Map(),pending=new Map()
+  const starts=new Map(),waiting=new Map(),pending=new Map(),clockError=signal('')
   const mark=id=>{if(options().collect)local.update(s=>{if(s.badges[id])return false;earn(s,id)}).catch(()=>{})}
   let closed=false,baseline=false,groupTimer,fadeTimer,deadline,dayTimer,attempt,started=false
   const lastSeen=new Map()
@@ -69,13 +69,28 @@ export function dutyRuntime(ctx,local,options,env){
   }
   function navigate(page='desk'){tab.set(page);ctx.layout.selectPanel('phoebe-duty')}
   function timer(op,arg={}){
-    return local.update(s=>clockAction(s,op,Date.now(),arg,options().collect))
+    const {collect,journal,style}=options()
+    let photoAdded=false
+    return local.update((s,save)=>clockAction(s,op,Date.now(),{...arg,style,journal},collect,photo=>{
+      save(photo)
+      photoAdded=true
+    }))
       .then(result=>{
         if(closed)return false
-        if(result==='completed'&&options().clock)announce('done','专注完成，查看纪念卡')
+        if(clockError.get())clockError.set('')
+        if(result==='completed'&&options().clock){
+          const saved=local.get().temporary?'专注完成，相片仅保存在本窗口':'专注完成，西西收好相片了'
+          announce('done',photoAdded&&options().journal?saved:'专注完成，查看纪念卡')
+        }
         if(result==='rested'&&options().clock)announce('done','休息结束，自由安排下一步')
         return result
-      }).catch(()=>{announce('oops','计时状态保存失败，请重试');return false})
+      }).catch(()=>{
+        if(!closed){
+          clockError.set('计时状态未保存，请检查本机空间后重试。')
+          announce('oops','计时状态保存失败，请重试')
+        }
+        return false
+      })
   }
   function rearm(){
     clearTimeout(deadline)
@@ -121,6 +136,6 @@ export function dutyRuntime(ctx,local,options,env){
     attempt=k
     local.update(state=>observeLook(state,ch,kind,Date.now())).catch(()=>{attempt=null})
   }
-  return {start,queue,tab,notice,calendar,mark,announce,navigate,open,timer,record}
+  return {start,queue,tab,notice,calendar,clockError,mark,announce,navigate,open,timer,record}
 }
 export function focused(s,opt){return !!(opt.clock&&s.clock?.type==='work'&&!s.clock.paused)}

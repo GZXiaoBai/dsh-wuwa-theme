@@ -4,10 +4,11 @@ const captions=[
  ['键盘搭子','整理文件','认真记事','面包枕头','早呀','理线中','便笺墙','收工啦'],
  ['探案中','核对清单','热可可','乱成一团','找到啦','换副眼镜','起拍','小青蛙'],
  ['发射信号','请注意','来信了','庆祝','接线员','星图','纸飞机','点火'],
- ['对台本','抱紧小熊','番茄钟','谢幕','开拍','沙漏','困啦','奖牌']
+ ['对台本','抱紧小熊','番茄钟','谢幕','开拍','沙漏','困啦','奖牌'],
+ ['解读符文','橘橘宝','观鸟图鉴','准备拍啦','怎么又是尾巴','明日书签','星夜观测','下课啦']
 ]
 const zh={room:'值班室',meeting:'晨会',review:'代码审查',snack:'下午茶',home:'收工',
-  title:'鸣潮四重奏', yaya:'娅娅 · 达妮娅',quartet:'四人同框','yaya.day':'月光剧场','yaya.night':'暗星假面','quartet.day':'四人工作室','quartet.night':'星夜排练厅','yaya.hello':'娅娅来啦～','yaya.draft':'下一幕是？','quartet.hello':'全员就位！','quartet.draft':'收到信号啦！',
+  title:'鸣潮五重奏',xixi:'西西 · 西格莉卡',quintet:'五人同框','xixi.day':'橘子晴空','xixi.night':'符文夜航','quintet.day':'晴日合影','quintet.night':'月下同好会','xixi.hello':'三、二、一……别飞呀！','xixi.draft':'让我记一下！','xixi.oops':'西西不嘻嘻了……','xixi.typing':'这串符文我来读！','xixi.ask':'等你点头再按快门。','xixi.mail':'新消息，别让它飞走啦！','quintet.hello':'往里挤一挤，都拍到啦！','quintet.draft':'今天从哪儿开始？', yaya:'娅娅 · 达妮娅',quartet:'四人同框','yaya.day':'月光剧场','yaya.night':'暗星假面','quartet.day':'四人工作室','quartet.night':'星夜排练厅','yaya.hello':'娅娅来啦～','yaya.draft':'下一幕是？','quartet.hello':'全员就位！','quartet.draft':'收到信号啦！',
   'yaya.0':'开场啦，别眨眼','yaya.1':'谁藏了个小彩蛋？','yaya.2':'幕间休息','yaya.3':'再对一遍台本','yaya.4':'完美谢幕！','yaya.5':'下一幕交给我', phoebe:'菲比啾比', nuo:'弗糯糯', ai:'小爱 · 爱弥斯', trio:'三人同框',
   'phoebe.day':'海风温和','phoebe.night':'拉古那之夜','nuo.day':'绯红花园','nuo.night':'夜幕圆舞曲',
   'ai.day':'粉色星航','ai.night':'银河回响','trio.day':'今天一起上班','trio.night':'深夜加班组',
@@ -29,7 +30,7 @@ const zh={room:'值班室',meeting:'晨会',review:'代码审查',snack:'下午�
   comeback:'上一行也是这么说的',timeLine:'现在已经',hourUnit:' 点了哦',
 }
 const en={room:'Duty room',meeting:'Standup',review:'Review',snack:'Tea break',home:'Off duty',
-  title:'Wuthering Waves quartet',yaya:'Denia',quartet:'Quartet','yaya.day':'Moonlit stage','yaya.night':'Dark star','quartet.day':'Studio day','quartet.night':'Rehearsal','yaya.hello':'Hello!','yaya.draft':'Next act?','quartet.hello':'All set!','quartet.draft':'Signal OK!',
+  title:'Wuthering Waves quintet',xixi:'Sigrika',quintet:'Quintet','xixi.day':'Citrus skies','xixi.night':'Rune flight','quintet.day':'Photo day','quintet.night':'Moonlit club','xixi.hello':'Wait, hold still!','xixi.draft':'Let me take notes!','xixi.oops':'Oh no…','xixi.typing':'Reading the runes!','xixi.ask':'Waiting for your cue.','xixi.mail':'New mail just landed!','quintet.hello':'Everyone in frame!','quintet.draft':'Where to start?',yaya:'Denia',quartet:'Quartet','yaya.day':'Moonlit stage','yaya.night':'Dark star','quartet.day':'Studio day','quartet.night':'Rehearsal','yaya.hello':'Hello!','yaya.draft':'Next act?','quartet.hello':'All set!','quartet.draft':'Signal OK!',
   'yaya.0':'Curtain up','yaya.1':'A hidden gem?','yaya.2':'Intermission','yaya.3':'Check the script','yaya.4':'Curtain call','yaya.5':'I’m up next',phoebe:'Phoebe',nuo:'Phrolova',ai:'Aemeath',trio:'All three',
   'phoebe.day':'Seabreeze','phoebe.night':'Ragunna nights','nuo.day':'Crimson garden','nuo.night':'Nocturne',
   'ai.day':'Pink orbit','ai.night':'Galactic echo','trio.day':'On the clock','trio.night':'Night shift',
@@ -63,13 +64,19 @@ function apply(ctx){
   const options=()=>({...defaults,...snapshot().value})
   const duty=dutyRuntime(ctx,local,options,window)
   ctx.effect(()=>()=>local.close())
-  ctx.effect(()=>duty.start())
   function url(ch,kind,key){
-    const path=assets[ch][kind][key]
+    const path=assets[ch]?.[kind]?.[key]
     if(!path)return ''
-    if(!urls.has(path))urls.set(path,require.asset('plugins/'+pkg+'/assets/'+path))
+    if(!urls.has(path)){
+      try{
+        const value=require.asset('plugins/'+pkg+'/assets/'+path)
+        if(!value)return ''
+        urls.set(path,value)
+      }catch{return ''}
+    }
     return urls.get(path)
   }
+  const birdUrl=(kind,index)=>url('birds',kind,index)
   ctx.effect(()=>ctx.locale.register(id,{zh,en}))
   ctx.effect(()=>{
     const root=document.body
@@ -90,10 +97,13 @@ function apply(ctx){
     const localize=()=>root.style.setProperty('--pb-bug-line',JSON.stringify(translate('bugLine')))
     localize()
     const offLocale=ctx.locale.subscribe(localize)
-    let last,release
+    let last,release,stopDuty
     function sync(){
       const state=snapshot()
-      if(pendingConfig(state))return
+      // Never settle an overdue timer against opt-in defaults before the
+      // host has restored the user's journal and achievement settings.
+      if(pendingConfig(state)||(!state.value&&state.status&&state.status!=='ready'))return
+      if(!stopDuty)stopDuty=duty.start()
       const p=effective(options(),local.get())
       const {style,character,density,scenery,reactions,dialogue,motion}=p
       duty.record(character,style)
@@ -115,7 +125,7 @@ function apply(ctx){
     sync()
     const off=subscribe(sync),offClock=local.subscribe(sync),offDay=duty.calendar.subscribe(sync)
     return ()=>{
-      off();offClock();offDay();offLocale();root.style.removeProperty('--pb-bug-line');sheet.remove()
+      off();offClock();offDay();stopDuty?.();offLocale();root.style.removeProperty('--pb-bug-line');sheet.remove()
       for(const key of ['size','texture','off','cast','detail','scenery','reactions','dialogue','motion'])root.removeAttribute('data-pb-'+key)
       root.removeAttribute('data-phoebe')
       release?.()
@@ -188,6 +198,7 @@ function apply(ctx){
     if(prefs.loading)return null
     const fallback=url(ch,kind,fallbackPose(ch,key))
     const source=url(ch,kind,key)||fallback
+    if(!source)return null
     return h('span',{className:'pb-art '+cls,'aria-hidden':true,'data-person':ch},
       h('img',{key:source,src:source,alt:'',draggable:false,decoding:'async',onError:e=>{
         const img=e.currentTarget
@@ -222,10 +233,10 @@ function apply(ctx){
   }
   function Current({prefs,name,t}){
     const localHour=useHour()
-    const [ch,pose]=name==='nap'&&prefs.character==='quartet'?['yaya','book']:name==='nap'&&isTeam(prefs.character)?idlePose(localHour):[owner(prefs.character,name),name]
+    const [ch,pose]=name==='nap'&&prefs.character==='quartet'?['yaya','book']:name==='nap'&&isTeam(prefs.character)?idlePose(localHour,prefs.character):[owner(prefs.character,name),name]
     const label=t({typing:'busy',ask:'pending',oops:'issue',mail:'unread',nap:'ready'}[name])
     const phrase={typing:'runningLine',ask:'askLine',oops:'errorLine',mail:'mailLine'}[name]
-    const line=prefs.dialogue&&isTeam(prefs.character)&&phrase?t(phrase):label
+    const line=!prefs.dialogue||!phrase?label:prefs.character==='xixi'?t('xixi.'+name):isTeam(prefs.character)?t(phrase):label
     return h('span',{className:'pb-state',title:line,'data-reaction':name},
       picture(prefs,pose,'pb-status-icon',ch),h('span',{className:'pb-state-text'},label),
       line!==label&&h('span',{className:'pb-state-line'},line))
@@ -253,13 +264,13 @@ function apply(ctx){
     const [chosen,pick]=React.useState(mood)
     React.useEffect(()=>{pick(mood);go(0)},[mood])
     const running=rows.some(r=>r.type==='typing')
-    const team=isTeam(prefs.character),members=prefs.character==='trio'?3:4
+    const team=isTeam(prefs.character),roster=team?teams[prefs.character]:[prefs.character],members=roster.length
     const page=team?Math.floor(pos/members):pos
-    const sequence=scriptsByMood[chosen]
+    const sequence=sceneRows(chosen,prefs.character)
     const lines=sequence[page%sequence.length]
-    const who=team?solo[pos%members]:prefs.character
+    const who=roster[pos%members]
     const index=solo.indexOf(who)
-    const line=lines[index].replace('{time}',hh+' 点')
+    const line=(lines[index]||t('ready')).replace('{time}',hh+' 点')
     React.useEffect(()=>{
       if(!s.loaded||!running)return
       const interval=1200000
@@ -270,7 +281,7 @@ function apply(ctx){
           d.lastTalk=Date.now();return true
         }).then(ok=>{if(ok){
           const stride=team?members:1
-          const jump=1+Math.floor(Math.random()*(scriptsByMood[mood].length-1))
+          const jump=1+Math.floor(Math.random()*(sceneRows(mood,prefs.character).length-1))
           pick(mood);go(n=>(Math.floor(n/stride)+jump)*stride)
         }}).catch(()=>{})
       },Math.max(1000,interval-(Date.now()-(s.lastTalk||Date.now()))))
@@ -305,7 +316,7 @@ function apply(ctx){
         h('input',{type:'checkbox',role:'switch',disabled:locked,checked:prefs[key],onChange:ev=>write(key,ev.target.checked)}))
     }
     return h('section',{className:'pb-config','aria-label':t('title')},
-      !standalone&&prefs.room&&btn('打开四人值班室',()=>duty.navigate(),'dq-button'),
+      !standalone&&prefs.room&&btn('打开五人值班室',()=>duty.navigate(),'dq-button'),
       h('div',{className:'pb-cap'},h('strong',null,t('role')),h('button',{type:'button',disabled:locked,onClick:()=>write('reset')},t('reset'))),
       note&&h('p',{role:'status'},t(note)),
       h('div',{className:'pb-cast',role:'group','aria-label':t('role')},...cast.map(person=>option('character',person,

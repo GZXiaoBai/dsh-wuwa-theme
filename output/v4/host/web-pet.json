@@ -1,0 +1,103 @@
+{
+  "target": "web",
+  "errors": [],
+  "initial": 0,
+  "send": [
+    {
+      "width": 390,
+      "height": 600,
+      "reachable": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "reachable": true
+    },
+    {
+      "width": 768,
+      "height": 670,
+      "reachable": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "reachable": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "reachable": true
+    },
+    {
+      "width": 1280,
+      "height": 550,
+      "reachable": true
+    },
+    {
+      "width": 1280,
+      "height": 820,
+      "reachable": true
+    }
+  ],
+  "start": {
+    "x": 1145,
+    "y": 630,
+    "width": 100,
+    "height": 100
+  },
+  "pat": "那是我的辫子，不是橘子梗！",
+  "keepsFocus": true,
+  "held": {
+    "x": 1145,
+    "y": 631,
+    "width": 100,
+    "height": 100
+  },
+  "hug": "抱够了，接下来换我陪你。",
+  "bounds": [
+    {
+      "x": 8,
+      "y": 146,
+      "width": 180,
+      "height": 33.546875
+    },
+    {
+      "x": 1092,
+      "y": 661.453125,
+      "width": 180,
+      "height": 33.546875
+    }
+  ],
+  "center": {
+    "x": 371,
+    "y": 320,
+    "width": 100,
+    "height": 100
+  },
+  "edge": {
+    "x": 12,
+    "y": 370,
+    "width": 100,
+    "height": 100
+  },
+  "nudged": {
+    "x": 30,
+    "y": 370,
+    "width": 100,
+    "height": 100
+  },
+  "feed": "橘橘宝收到一颗橘橘。",
+  "export": {
+    "character": "xixi",
+    "style": "pixel",
+    "size": "normal"
+  },
+  "narrow": {
+    "x": 9,
+    "y": 38,
+    "width": 304,
+    "height": 435.921875
+  },
+  "end": 0,
+  "passed": true
+}

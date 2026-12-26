@@ -21,7 +21,7 @@ test('v1.1 and v2 settings still resolve including the original 13 fields',()=>{
 })
 test('day schedule has stable local date boundaries and reproducible favorite pool',()=>{
   const s={...blankLocal(),loaded:true},d={...defaults,rotation:'daily'}
-  assert.equal(new Set([0,1,2,3].map(i=>assignment(d,s,base+i*86400000))).size,4)
+  assert.equal(new Set([0,1,2,3,4].map(i=>assignment(d,s,base+i*86400000))).size,5)
   assert.equal(assignment(d,s,base),assignment(d,s,base+300000))
   d.rotation='random';s.heroes=['nuo','ai']
   const today=assignment(d,s,base)
@@ -128,12 +128,12 @@ test('daily conversations, medals, stickers and chunks are complete',()=>{
  const lines=Object.values(scriptsByMood).flat(2)
  assert.ok(new Set(lines).size>=120)
  assert.equal(talkMood(new Date(base),[{type:'ask'}],null),'attention')
- assert.equal(medalList.length,20)
+ assert.equal(medalList.length,24)
  const s=blankLocal()
  solo.forEach((ch,i)=>observeLook(s,ch,styles[i%2],base))
  assert.ok(s.badges.four&&s.badges.two)
- assert.equal(cast.reduce((n,k)=>n+collection(k).length,0)*2,224)
- for(const name of ['room','studio','card','prompts','album']){
+ assert.equal(cast.reduce((n,k)=>n+collection(k).length,0)*2,290)
+ for(const name of ['room','studio','card','prompts','album','birds']){
   let module
   vm.runInNewContext(read('client.'+name+'.js'),{window:{__ModuleLoader__:{load:m=>module=m}}})
   assert.equal(module.chunk,'client.'+name+'.js')
@@ -184,5 +184,5 @@ test('new portraits and group photos have distinct local assets in both styles',
    files.add(file.toString('base64'))
    assert.equal(file.subarray(8,12).toString(),'WEBP')
  }
- assert.equal(files.size,224)
+ assert.equal(files.size,290)
 })

@@ -54,7 +54,7 @@ for(const ch of cast)for(const style of styles){
       const data=read(dir+key+'.webp')
       const {width,height,hasAlpha}=await sharp(data).metadata()
       if(!isTeam(ch))assert.equal(width,height);else assert.ok(width>height)
-      if(!isTeam(ch)&&style==='pixel')assert.equal(width,key==='hello'?96:48)
+      if(!isTeam(ch)&&style==='pixel')assert.equal(width,ch==='xixi'?64:key==='hello'?96:48)
       assert.ok(hasAlpha)
       assets.add(data.toString('base64'))
     }
@@ -118,7 +118,7 @@ test('legacy host config, independent choices and invalid values',()=>{
   const parsed=Config({...prev})
   for(const [k,v] of Object.entries({...defaults,...prev}))assert.equal(parsed[k].get(),v)
   const settings={...prev,nuoPortrait:'debug',aiPortrait:'mail',yayaPortrait:'gasp',groupPortrait:'focus',quartetPortrait:'break'}
-  assert.deepEqual(cast.map(ch=>selected(settings,ch)),['tea','debug','mail','gasp','focus','break'])
+  assert.deepEqual(cast.map(ch=>selected(settings,ch)),['tea','debug','mail','gasp','hello','focus','break','daily'])
   for(const ch of cast){
     const values=isTeam(ch)?groups:faces,field=portraitField[ch]
     for(const value of values)assert.equal(Config({character:ch,[field]:value})[field].get(),value)
@@ -144,7 +144,7 @@ test('content-addressed assets are complete and entry stays under 200kB',()=>{
   const entry=read('client.js','utf8')
   assert.ok(Buffer.byteLength(entry)<200000)
   assert.equal(pkg.exports['./assets/*'],'./lib/assets/*')
-  assert.equal(pkg.version,'3.0.0')
+  assert.equal(pkg.version,'4.0.0')
   assert.ok(pkg.files.includes('lib/assets'))
   assert.doesNotMatch(entry,/data:image\//)
   const files=readdirSync('lib/assets')
@@ -208,9 +208,9 @@ test('rapid picks collapse to the latest pending choice across both editors',asy
   const choices=panel.children.find(el=>el?.props?.className==='pb-cast')
   const deck=slots['sidebar.footer.action']({wide:true,t:k=>k})
   const tray=deck.children.find(el=>el?.props?.className==='pb-picks')
-  const writes=[choices.children[1].props.onClick(),tray.children[2].props.onClick(),choices.children[3].props.onClick(),tray.children[5].props.onClick()]
+  const writes=[choices.children[1].props.onClick(),tray.children[2].props.onClick(),choices.children[3].props.onClick(),choices.children[cast.indexOf('xixi')].props.onClick(),tray.children[cast.indexOf('quintet')].props.onClick()]
   release();await Promise.all(writes)
-  assert.deepEqual(calls,['nuo','quartet'])
+  assert.deepEqual(calls,['nuo','quintet'])
 })
 
 test('no wrong portrait or theme is painted before host settings arrive',()=>{
@@ -226,4 +226,44 @@ test('main panel can mount the lazy room including the retry effect dependencies
   const element=slots.main({useTheme:()=>false})
   assert.equal(element.props.part,'room')
   assert.equal(element.type(element.props).props.role,'status')
+})
+
+test('cold rc.5 start waits for real host settings before consuming an overdue round',async t=>{
+  const {IDBFactory,IDBKeyRange}=await import('fake-indexeddb')
+  const {localStore}=await import('../src/duty/storage.js')
+  const db={indexedDB:new IDBFactory(),IDBKeyRange}
+  const reader=localStore(db)
+  t.after(()=>reader.close())
+  await reader.ready
+  await reader.update(state=>{
+    const end=Date.now()-1000
+    state.clock={id:end-300000,work:5,rest:1,hero:'xixi',type:'work',end,journal:true}
+  })
+  const watchers=new Set(),release=[]
+  let form={status:'loading'},mod
+  const root={style:{setProperty(){},removeProperty(){}},dataset:{},toggleAttribute(){},removeAttribute(){}}
+  const document={body:root,head:{append(){}},createElement(){return {dataset:{},remove(){}}}}
+  const {services,globals}=browser(x=>mod=x,document)
+  Object.assign(globals.window,db)
+  Object.assign(globals,{setTimeout,clearTimeout})
+  vm.runInNewContext(read('client.js','utf8'),globals)
+  t.after(()=>{for(const f of release.reverse())f?.()})
+  mod.factory(Object.assign(()=>({}),{asset:x=>x})).apply({...services,
+    configForms:{get:()=>({getSnapshot:()=>form,subscribe:f=>{watchers.add(f);return ()=>watchers.delete(f)}})},
+    theme:{overrideTokens:()=>()=>{}},locale:{register(){},bind:()=>x=>x,subscribe:()=>()=>{}},
+    slots:{inject(n,fn){return fn()},register(){return ()=>{}}},effect(fn){release.push(fn())}
+  })
+  await new Promise(resolve=>setTimeout(resolve,100))
+  await reader.refresh()
+  assert.equal(reader.get().stats.rounds,0)
+  assert.ok(reader.get().clock)
+  form={status:'ready',value:{...defaults,journal:false,collect:false}}
+  for(const f of [...watchers])f()
+  for(let i=0;i<100&&reader.get().clock;i++){
+    await new Promise(resolve=>setTimeout(resolve,10))
+    await reader.refresh()
+  }
+  assert.equal(reader.get().stats.rounds,1)
+  assert.deepEqual(await reader.listPhotos(),[])
+  assert.deepEqual(reader.get().badges,{})
 })

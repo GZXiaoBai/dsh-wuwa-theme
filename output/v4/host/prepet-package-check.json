@@ -1,0 +1,16 @@
+{
+  "package": "local-dsh-theme-phoebe-4.0.0.tgz",
+  "sha256": "dd116c2c8fcf9e634c4c06c864da27a8385a849efb29850a7a6b8685df8fbda6",
+  "targets": {
+    "desktop": {
+      "total": 445,
+      "difference": 0,
+      "scripts": 9
+    },
+    "web": {
+      "total": 445,
+      "difference": 0,
+      "scripts": 9
+    }
+  }
+}

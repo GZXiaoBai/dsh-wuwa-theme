@@ -1,0 +1,63 @@
+{
+  "target": "web",
+  "series": "v3",
+  "errors": [],
+  "cases": [
+    {
+      "name": "v3-web-quartet-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quartet-pixel-daily-2973d65ddeda.webp",
+      "imageSize": [
+        240,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "v3-web-room-quartet-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quartet-pixel-review-54633a6a73c3.webp",
+      "imageSize": [
+        240,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "v3-web-phoebe-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "phoebe-sticker-hello-3af79090a183.webp",
+      "imageSize": [
+        234,
+        234
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "v3-web-room-phoebe-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "phoebe-sticker-work0-b033bb2e4dc3.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    }
+  ]
+}

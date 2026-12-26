@@ -1,0 +1,903 @@
+{
+  "target": "desktop",
+  "series": "v4",
+  "errors": [],
+  "cases": [
+    {
+      "name": "phoebe-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "phoebe-sticker-hello-3af79090a183.webp",
+      "imageSize": [
+        234,
+        234
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-phoebe-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "phoebe-sticker-work0-b033bb2e4dc3.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "phoebe-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "phoebe-sticker-hello-3af79090a183.webp",
+      "imageSize": [
+        234,
+        234
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-phoebe-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "phoebe-sticker-work0-b033bb2e4dc3.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "phoebe-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "phoebe-pixel-hello-3205465feeeb.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-phoebe-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "phoebe-pixel-work0-8be0987e98a3.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "phoebe-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "phoebe-pixel-hello-3205465feeeb.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-phoebe-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "phoebe-pixel-work0-8be0987e98a3.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "nuo-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "nuo-sticker-hello-1275b8932b7d.webp",
+      "imageSize": [
+        560,
+        560
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-nuo-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "nuo-sticker-work1-1a1f25c9a0ed.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "nuo-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "nuo-sticker-hello-1275b8932b7d.webp",
+      "imageSize": [
+        560,
+        560
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-nuo-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "nuo-sticker-work1-1a1f25c9a0ed.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "nuo-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "nuo-pixel-hello-149df933563a.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-nuo-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "nuo-pixel-work1-56e3b5abb50c.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "nuo-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "nuo-pixel-hello-149df933563a.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-nuo-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "nuo-pixel-work1-56e3b5abb50c.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "ai-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "ai-sticker-hello-5f42c9d58dbf.webp",
+      "imageSize": [
+        560,
+        560
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-ai-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "ai-sticker-work2-517d0c353c2f.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "ai-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "ai-sticker-hello-5f42c9d58dbf.webp",
+      "imageSize": [
+        560,
+        560
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-ai-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "ai-sticker-work2-517d0c353c2f.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "ai-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "ai-pixel-hello-c2b7f360d6a5.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-ai-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "ai-pixel-work2-64ce8f5ece1e.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "ai-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "ai-pixel-hello-c2b7f360d6a5.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-ai-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "ai-pixel-work2-64ce8f5ece1e.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "yaya-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "yaya-sticker-hello-17ec9136bb34.webp",
+      "imageSize": [
+        560,
+        560
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-yaya-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "yaya-sticker-work3-27ac89f24bf5.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "yaya-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "yaya-sticker-hello-17ec9136bb34.webp",
+      "imageSize": [
+        560,
+        560
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-yaya-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "yaya-sticker-work3-27ac89f24bf5.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "yaya-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "yaya-pixel-hello-1e93320eccd4.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-yaya-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "yaya-pixel-work3-25f53259eb1d.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "yaya-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "yaya-pixel-hello-1e93320eccd4.webp",
+      "imageSize": [
+        96,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-yaya-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "yaya-pixel-work3-25f53259eb1d.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "xixi-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "xixi-sticker-hello-0e348428af30.webp",
+      "imageSize": [
+        512,
+        512
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-xixi-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "xixi-sticker-work4-7e2941cb5b97.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "xixi-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "xixi-sticker-hello-0e348428af30.webp",
+      "imageSize": [
+        512,
+        512
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-xixi-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "xixi-sticker-work4-7e2941cb5b97.webp",
+      "imageSize": [
+        288,
+        288
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "xixi-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "xixi-pixel-hello-bf666dca38a4.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-xixi-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "xixi-pixel-work4-23a7b773f4dc.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "xixi-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "xixi-pixel-hello-bf666dca38a4.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-xixi-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "xixi-pixel-work4-23a7b773f4dc.webp",
+      "imageSize": [
+        64,
+        64
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "trio-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "trio-sticker-daily-09d9a188d8a8.webp",
+      "imageSize": [
+        864,
+        468
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-trio-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "trio-sticker-focus-2586263fb824.webp",
+      "imageSize": [
+        864,
+        468
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "trio-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "trio-sticker-daily-09d9a188d8a8.webp",
+      "imageSize": [
+        864,
+        468
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-trio-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "trio-sticker-focus-2586263fb824.webp",
+      "imageSize": [
+        864,
+        468
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "trio-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "trio-pixel-daily-85daf9ab00a9.webp",
+      "imageSize": [
+        192,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-trio-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "trio-pixel-focus-4314fa9a2d25.webp",
+      "imageSize": [
+        192,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "trio-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "trio-pixel-daily-85daf9ab00a9.webp",
+      "imageSize": [
+        192,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-trio-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "trio-pixel-focus-4314fa9a2d25.webp",
+      "imageSize": [
+        192,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quartet-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quartet-sticker-daily-402e6eba0045.webp",
+      "imageSize": [
+        960,
+        416
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quartet-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quartet-sticker-review-812b05ff025b.webp",
+      "imageSize": [
+        920,
+        400
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quartet-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quartet-sticker-daily-402e6eba0045.webp",
+      "imageSize": [
+        960,
+        416
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quartet-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quartet-sticker-review-812b05ff025b.webp",
+      "imageSize": [
+        920,
+        400
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quartet-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quartet-pixel-daily-2973d65ddeda.webp",
+      "imageSize": [
+        240,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quartet-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quartet-pixel-review-54633a6a73c3.webp",
+      "imageSize": [
+        240,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quartet-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quartet-pixel-daily-2973d65ddeda.webp",
+      "imageSize": [
+        240,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quartet-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quartet-pixel-review-54633a6a73c3.webp",
+      "imageSize": [
+        240,
+        104
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quintet-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quintet-sticker-daily-e888a772f879.webp",
+      "imageSize": [
+        960,
+        384
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quintet-sticker-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quintet-sticker-review-f353c63b4b64.webp",
+      "imageSize": [
+        960,
+        384
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quintet-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quintet-sticker-daily-e888a772f879.webp",
+      "imageSize": [
+        960,
+        384
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quintet-sticker-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quintet-sticker-review-f353c63b4b64.webp",
+      "imageSize": [
+        960,
+        384
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quintet-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quintet-pixel-daily-ef481a23bf3c.webp",
+      "imageSize": [
+        240,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quintet-pixel-light.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "light",
+      "source": "quintet-pixel-review-b6f12d7c7e6c.webp",
+      "imageSize": [
+        240,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "quintet-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quintet-pixel-daily-ef481a23bf3c.webp",
+      "imageSize": [
+        240,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    },
+    {
+      "name": "room-quintet-pixel-dark.png",
+      "width": 1280,
+      "height": 820,
+      "scheme": "dark",
+      "source": "quintet-pixel-review-b6f12d7c7e6c.webp",
+      "imageSize": [
+        240,
+        96
+      ],
+      "visible": true,
+      "brokenImages": 0,
+      "overflow": 0
+    }
+  ]
+}

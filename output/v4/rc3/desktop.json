@@ -1,0 +1,91 @@
+{
+  "target": "desktop",
+  "host": "0.3.0-rc.3",
+  "plugin": "4.0.0",
+  "sha256": "5f4bf71e50a2b294909e6c05719c2b3a4e7480d1b3f8f38fb2b851fc201219a0",
+  "installedDigestMatchesArchive": true,
+  "fileCount": 446,
+  "pages": [
+    {
+      "file": "desktop-xixi.png",
+      "width": 1280,
+      "height": 820,
+      "role": "xixi",
+      "style": "sticker",
+      "scheme": "light",
+      "onScreen": true,
+      "overflow": 0,
+      "broken": 0
+    },
+    {
+      "file": "desktop-quintet.png",
+      "width": 1280,
+      "height": 820,
+      "role": "quintet",
+      "style": "pixel",
+      "scheme": "dark",
+      "onScreen": true,
+      "overflow": 0,
+      "broken": 0
+    },
+    {
+      "file": "desktop-journal.png",
+      "width": 1280,
+      "height": 820,
+      "role": "quintet",
+      "style": "pixel",
+      "scheme": "dark",
+      "onScreen": true,
+      "overflow": 0,
+      "broken": 0
+    },
+    {
+      "file": "desktop-bookmark.png",
+      "width": 1280,
+      "height": 820,
+      "role": "quintet",
+      "style": "pixel",
+      "scheme": "dark",
+      "onScreen": true,
+      "overflow": 0,
+      "broken": 0
+    },
+    {
+      "file": "desktop-pet-pocket.png",
+      "width": 1280,
+      "height": 820,
+      "role": "quintet",
+      "style": "pixel",
+      "scheme": "dark",
+      "onScreen": true,
+      "overflow": 0,
+      "broken": 0
+    },
+    {
+      "file": "desktop-pet-pat.png",
+      "width": 1280,
+      "height": 820,
+      "role": "quintet",
+      "style": "pixel",
+      "scheme": "dark",
+      "onScreen": true,
+      "overflow": 0,
+      "broken": 0
+    }
+  ],
+  "petCharacters": [
+    "菲比啾比",
+    "弗糯糯",
+    "小爱",
+    "娅娅",
+    "西西"
+  ],
+  "petPat": true,
+  "petHidden": true,
+  "reloadKeptTheme": true,
+  "bookmarkRestored": true,
+  "bookmarkPrivateByDefault": true,
+  "pageErrors": 0,
+  "assetErrors": 0,
+  "smokePassed": true
+}

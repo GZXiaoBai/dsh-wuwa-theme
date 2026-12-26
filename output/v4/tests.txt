@@ -1,0 +1,428 @@
+
+> @local/dsh-theme-phoebe@4.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: three full rounds produce three photographs and a single unchanged bookmark
+ok 1 - three full rounds produce three photographs and a single unchanged bookmark
+  ---
+  type: 'test'
+  ...
+# Subtest: two real runtime timers settle in one transaction across windows and midnight
+ok 2 - two real runtime timers settle in one transaction across windows and midnight
+  ---
+  type: 'test'
+  ...
+# Subtest: paused, cancelled, resting and journal-disabled clocks never add photos
+ok 3 - paused, cancelled, resting and journal-disabled clocks never add photos
+  ---
+  type: 'test'
+  ...
+# Subtest: shuffle never repeats a subject within a series, even across refresh and page boundaries
+ok 4 - shuffle never repeats a subject within a series, even across refresh and page boundaries
+  ---
+  type: 'test'
+  ...
+# Subtest: stale editors cannot revive a cleared private note or overwrite a newer edit
+ok 5 - stale editors cannot revive a cleared private note or overwrite a newer edit
+  ---
+  type: 'test'
+  ...
+# Subtest: focus cleanup, album removal, bookmark deletion and achievements are separate
+ok 6 - focus cleanup, album removal, bookmark deletion and achievements are separate
+  ---
+  type: 'test'
+  ...
+# Subtest: photo write failure aborts the statistics and card too, with a single settlement on retry
+ok 7 - photo write failure aborts the statistics and card too, with a single settlement on retry
+  ---
+  type: 'test'
+  ...
+# Subtest: v3 → v4 → writable v3 → v4 preserves all eight looks, new characters and journal
+ok 8 - v3 → v4 → writable v3 → v4 preserves all eight looks, new characters and journal
+  ---
+  type: 'test'
+  ...
+# Subtest: clearing focus on v3 must not resurrect a hidden Xixi card on v4
+ok 9 - clearing focus on v3 must not resurrect a hidden Xixi card on v4
+  ---
+  type: 'test'
+  ...
+# Subtest: five roles rotate and the old four-member badge can still be earned first
+ok 10 - five roles rotate and the old four-member badge can still be earned first
+  ---
+  type: 'test'
+  ...
+# Subtest: printed face draws only bundled art and public fields in both styles
+ok 11 - printed face draws only bundled art and public fields in both styles
+  ---
+  type: 'test'
+  ...
+# Subtest: v3 prompt rendering sees only known avatars, v4 restores original authors and new built-in stars
+ok 12 - v3 prompt rendering sees only known avatars, v4 restores original authors and new built-in stars
+  ---
+  type: 'test'
+  ...
+# Subtest: turning the journal on mid-round does not announce a photograph that was never taken
+ok 13 - turning the journal on mid-round does not announce a photograph that was never taken
+  ---
+  type: 'test'
+  ...
+# Subtest: v1.1 and v2 settings still resolve including the original 13 fields
+ok 14 - v1.1 and v2 settings still resolve including the original 13 fields
+  ---
+  type: 'test'
+  ...
+# Subtest: day schedule has stable local date boundaries and reproducible favorite pool
+ok 15 - day schedule has stable local date boundaries and reproducible favorite pool
+  ---
+  type: 'test'
+  ...
+# Subtest: work pauses, resumes, settles by deadline even on wake, no auto restart
+ok 16 - work pauses, resumes, settles by deadline even on wake, no auto restart
+  ---
+  type: 'test'
+  ...
+# Subtest: early stop and stale actions cannot count or affect another round
+ok 17 - early stop and stale actions cannot count or affect another round
+  ---
+  type: 'test'
+  ...
+# Subtest: two simultaneous IndexedDB writers settle once; reopening retains data
+ok 18 - two simultaneous IndexedDB writers settle once; reopening retains data
+  ---
+  type: 'test'
+  ...
+# Subtest: no local database falls back to memory; clear by category and prune ninety days
+ok 19 - no local database falls back to memory; clear by category and prune ninety days
+  ---
+  type: 'test'
+  ...
+# Subtest: queue deduplicates and filters noncatalog, archived, blank and child rows
+ok 20 - queue deduplicates and filters noncatalog, archived, blank and child rows
+  ---
+  type: 'test'
+  ...
+# Subtest: insert uses captured revision and appends at selection end, no whole-draft replacement
+ok 21 - insert uses captured revision and appends at selection end, no whole-draft replacement
+  ---
+  type: 'test'
+  ...
+# Subtest: JSON is a closed, plain appearance format and rejects active content
+ok 22 - JSON is a closed, plain appearance format and rejects active content
+  ---
+  type: 'test'
+  ...
+# Subtest: all presets and extreme custom colors meet 4.5:1 on paper, cards and code
+ok 23 - all presets and extreme custom colors meet 4.5:1 on paper, cards and code
+  ---
+  type: 'test'
+  ...
+# Subtest: daily conversations, medals, stickers and chunks are complete
+ok 24 - daily conversations, medals, stickers and chunks are complete
+  ---
+  type: 'test'
+  ...
+# Subtest: multiple sessions coalesce into one notice and do not replay on repeated snapshots
+ok 25 - multiple sessions coalesce into one notice and do not replay on repeated snapshots
+  ---
+  type: 'test'
+  ...
+# Subtest: new portraits and group photos have distinct local assets in both styles
+ok 26 - new portraits and group photos have distinct local assets in both styles
+  ---
+  type: 'test'
+  ...
+# Subtest: keep companion clear of small, large and dynamically expanding editors after every drop
+ok 27 - keep companion clear of small, large and dynamically expanding editors after every drop
+  ---
+  type: 'test'
+  ...
+# Subtest: snap uses viewport coordinates, free move and keyboard nudge can override it
+ok 28 - snap uses viewport coordinates, free move and keyboard nudge can override it
+  ---
+  type: 'test'
+  ...
+# Subtest: all five heroes have pet responses and an available treat pose
+ok 29 - all five heroes have pet responses and an available treat pose
+  ---
+  type: 'test'
+  ...
+# Subtest: native pet transfer is a three-field allowlist, with safe team and auto defaults
+ok 30 - native pet transfer is a three-field allowlist, with safe team and auto defaults
+  ---
+  type: 'test'
+  ...
+# Subtest: v4 pet care is separate from v3 setup and the focus, photo and bookmark collections
+ok 31 - v4 pet care is separate from v3 setup and the focus, photo and bookmark collections
+  ---
+  type: 'test'
+  ...
+# Subtest: pet is an on-demand chunk with no input surveillance or external requests
+ok 32 - pet is an on-demand chunk with no input surveillance or external requests
+  ---
+  type: 'test'
+  ...
+# Subtest: configuration has versioned host entry and default settings
+ok 33 - configuration has versioned host entry and default settings
+  ---
+  type: 'test'
+  ...
+# Subtest: work, errors and manual unread are distinct
+ok 34 - work, errors and manual unread are distinct
+  ---
+  type: 'test'
+  ...
+# Subtest: phoebe sticker covers both modes and keeps contrast
+ok 35 - phoebe sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: phoebe sticker has all unique transparent assets and real previews
+ok 36 - phoebe sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: phoebe pixel covers both modes and keeps contrast
+ok 37 - phoebe pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: phoebe pixel has all unique transparent assets and real previews
+ok 38 - phoebe pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: nuo sticker covers both modes and keeps contrast
+ok 39 - nuo sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: nuo sticker has all unique transparent assets and real previews
+ok 40 - nuo sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: nuo pixel covers both modes and keeps contrast
+ok 41 - nuo pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: nuo pixel has all unique transparent assets and real previews
+ok 42 - nuo pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: ai sticker covers both modes and keeps contrast
+ok 43 - ai sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: ai sticker has all unique transparent assets and real previews
+ok 44 - ai sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: ai pixel covers both modes and keeps contrast
+ok 45 - ai pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: ai pixel has all unique transparent assets and real previews
+ok 46 - ai pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: yaya sticker covers both modes and keeps contrast
+ok 47 - yaya sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: yaya sticker has all unique transparent assets and real previews
+ok 48 - yaya sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: yaya pixel covers both modes and keeps contrast
+ok 49 - yaya pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: yaya pixel has all unique transparent assets and real previews
+ok 50 - yaya pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: xixi sticker covers both modes and keeps contrast
+ok 51 - xixi sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: xixi sticker has all unique transparent assets and real previews
+ok 52 - xixi sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: xixi pixel covers both modes and keeps contrast
+ok 53 - xixi pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: xixi pixel has all unique transparent assets and real previews
+ok 54 - xixi pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: trio sticker covers both modes and keeps contrast
+ok 55 - trio sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: trio sticker has all unique transparent assets and real previews
+ok 56 - trio sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: trio pixel covers both modes and keeps contrast
+ok 57 - trio pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: trio pixel has all unique transparent assets and real previews
+ok 58 - trio pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: quartet sticker covers both modes and keeps contrast
+ok 59 - quartet sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: quartet sticker has all unique transparent assets and real previews
+ok 60 - quartet sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: quartet pixel covers both modes and keeps contrast
+ok 61 - quartet pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: quartet pixel has all unique transparent assets and real previews
+ok 62 - quartet pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: quintet sticker covers both modes and keeps contrast
+ok 63 - quintet sticker covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: quintet sticker has all unique transparent assets and real previews
+ok 64 - quintet sticker has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: quintet pixel covers both modes and keeps contrast
+ok 65 - quintet pixel covers both modes and keeps contrast
+  ---
+  type: 'test'
+  ...
+# Subtest: quintet pixel has all unique transparent assets and real previews
+ok 66 - quintet pixel has all unique transparent assets and real previews
+  ---
+  type: 'test'
+  ...
+# Subtest: bundle uses a single reversible layer and all scoped slots
+ok 67 - bundle uses a single reversible layer and all scoped slots
+  ---
+  type: 'test'
+  ...
+# Subtest: every gallery option is accepted by the host and legacy preferences get the standard portrait
+ok 68 - every gallery option is accepted by the host and legacy preferences get the standard portrait
+  ---
+  type: 'test'
+  ...
+# Subtest: two styles ship different revisioned ornaments with no external image requests
+ok 69 - two styles ship different revisioned ornaments with no external image requests
+  ---
+  type: 'test'
+  ...
+# Subtest: legacy host config, independent choices and invalid values
+ok 70 - legacy host config, independent choices and invalid values
+  ---
+  type: 'test'
+  ...
+# Subtest: status routing and local day boundaries
+ok 71 - status routing and local day boundaries
+  ---
+  type: 'test'
+  ...
+# Subtest: content-addressed assets are complete and entry stays under 200kB
+ok 72 - content-addressed assets are complete and entry stays under 200kB
+  ---
+  type: 'test'
+  ...
+# Subtest: a refused write or transport failure keeps accepted settings and reports failure
+ok 73 - a refused write or transport failure keeps accepted settings and reports failure
+  ---
+  type: 'test'
+  ...
+# Subtest: missing portrait falls back once to the selected character with no request loop
+ok 74 - missing portrait falls back once to the selected character with no request loop
+  ---
+  type: 'test'
+  ...
+# Subtest: rapid picks collapse to the latest pending choice across both editors
+ok 75 - rapid picks collapse to the latest pending choice across both editors
+  ---
+  type: 'test'
+  ...
+# Subtest: no wrong portrait or theme is painted before host settings arrive
+ok 76 - no wrong portrait or theme is painted before host settings arrive
+  ---
+  type: 'test'
+  ...
+# Subtest: main panel can mount the lazy room including the retry effect dependencies
+ok 77 - main panel can mount the lazy room including the retry effect dependencies
+  ---
+  type: 'test'
+  ...
+# Subtest: cold rc.5 start waits for real host settings before consuming an overdue round
+ok 78 - cold rc.5 start waits for real host settings before consuming an overdue round
+  ---
+  type: 'test'
+  ...
+# Subtest: v3 looks gain only new portrait defaults; invalid v4 input never becomes a legacy import
+ok 79 - v3 looks gain only new portrait defaults; invalid v4 input never becomes a legacy import
+  ---
+  type: 'test'
+  ...
+# Subtest: legacy teams stay intact, five-person scenes have a line per role
+ok 80 - legacy teams stay intact, five-person scenes have a line per role
+  ---
+  type: 'test'
+  ...
+# Subtest: all 290 character assets and 24 field notes decode from hashed package files
+ok 81 - all 290 character assets and 24 field notes decode from hashed package files
+  ---
+  type: 'test'
+  ...
+# Subtest: twenty stock prompts retain stable ids and provide four per companion
+ok 82 - twenty stock prompts retain stable ids and provide four per companion
+  ---
+  type: 'test'
+  ...
+# Subtest: 11 rc.5 slots retained and scripts reference only relative local resources
+ok 83 - 11 rc.5 slots retained and scripts reference only relative local resources
+  ---
+  type: 'test'
+  ...
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

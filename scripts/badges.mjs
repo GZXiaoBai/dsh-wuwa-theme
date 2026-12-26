@@ -1,6 +1,11 @@
 // Desktop-scale emblems plus deliberately separate tiny pixel silhouettes.
 const ink='#32273f'
 const motifs={
+  citrus:'<path d="M30 18Q4 10 4 35C5 64 54 64 56 35Q56 11 30 18Z" fill="#ff9c35"/><path d="M8 40C10 54 38 61 51 45Q21 52 8 40Z" fill="#ea641c" stroke="none"/><path d="M31 20Q28 8 20 5" fill="none"/><path d="M29 16Q31 0 52 5Q47 20 29 16Z" fill="#73d2a2"/><path d="M13 33Q13 26 20 25" fill="none" stroke="#ffefbe" stroke-width="5"/><path d="M41 42h.5M46 36h.5" stroke="#c84c21" stroke-width="4"/>',
+  camera:'<rect x="7" y="8" width="12" height="8" rx="3" fill="#f88233"/><path d="M22 18L25 7H41L44 18" fill="#c7affd"/><rect x="2" y="14" width="56" height="37" rx="7" fill="#fffce6"/><path d="M3 27H57V42H3Z" fill="#f9a551"/><circle cx="31" cy="33" r="14" fill="#faedff"/><circle cx="31" cy="33" r="9.5" fill="#7252a5"/><circle cx="28" cy="30" r="3.6" fill="white" stroke="none"/><path d="M47 21H52" stroke-width="5"/>',
+  finch:'<path fill="#ffe2a6" d="M10 32Q10 6 30 6Q47 7 47 28L57 39L44 38C38 58 12 55 10 32Z"/><path d="M12 32H2L11 25Z" fill="#ff982e"/><circle cx="23" cy="20" r="2.2"/><path d="M28 34Q29 19 46 30Q46 40 35 41Q29 40 28 34Z" fill="#bc9bee"/><path d="M19 27H24" stroke="#fe9763" stroke-width="5"/><path d="M24 50V56M34 50V56"/>',
+  rune:'<path fill="#fff4ce" d="M30 3L53 29L30 57L7 29Z"/><path fill="#b598ef" d="M30 11Q33 27 46 29Q32 31 30 48Q28 32 14 29Q28 27 30 11Z"/><circle fill="#ff993a" cx="30" cy="29" r="4"/>',
+  prism:'<path d="M29 6Q13 -1 14 16L29 35Q43 13 29 6Z" fill="#ffd46c"/><path d="M46 8Q34 3 30 30Q52 33 55 20Q56 12 46 8Z" fill="#83dda2"/><path d="M55 40Q54 29 29 29Q36 54 49 50Q56 48 55 40Z" fill="#ffa5cb"/><path d="M28 57Q39 57 30 30Q8 37 17 51Q21 57 28 57Z" fill="#b79cf4"/><path d="M5 33Q9 41 30 30Q17 10 6 21Q1 26 5 33Z" fill="#ff914a"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="30" cy="30" r="4.4" stroke="none" fill="#362743"/>',
   bloom:'<path fill="#bf2951" d="M30 28C2 31 2 3 17 8Q29 10 30 28C24 3 50 0 48 14Q47 24 30 28C57 11 68 38 51 42Q40 44 30 28C53 48 34 64 26 53Q21 47 30 28C30 55 2 56 5 41Q8 29 30 28Z"/><circle cx="30" cy="29" r="6" fill="#ffda96"/>',
   music:'<path fill="#8b2347" d="M16 13L50 5V39C50 55 25 52 30 40Q33 34 43 35V19L23 25V46C21 60 1 55 4 45Q7 37 16 39Z"/><path fill="none" stroke="#fddfa9" d="M22 16L44 11"/>',
   baton:'<path fill="#ffefcf" d="M50 4L56 7L22 44L17 39Z"/><path fill="#c93759" d="M16 32L29 43L9 56L3 51Z"/><path d="M15 38L21 44" stroke="#ffd26f"/>',
@@ -15,6 +20,11 @@ const motifs={
   twin:'<path fill="#ffbebd" d="M4 27L12 18L24 20L30 31L24 46L12 48L4 38Z"/><circle fill="#ffe7a2" cx="38" cy="32" r="17"/><circle fill="#9be3ff" cx="28" cy="21" r="15"/><path d="M25 13L31 28M20 20H36" stroke="#fff"/>',
 }
 const sprites={
+  citrus:['..kk..gggg..','....kgggg...','.....kg.....','..oooooyoo..','.oyyyoooooo.','oywwoooooooo','oywooooooopo','oyooooooopoo','.oooooooooo.','..otttttto..','...oooooo...'],
+  camera:['.....vvvv.....','.oo.vvvvvv....','wwwwwwwwwwwwww','wwwwwkkkkwwkkw','wwwkkwwwwkkwww','oookwvvkvwkooo','oookwvwkvwkooo','oookvkkkvwkooo','wwwkkvwwwkkwww','wwwwwkkkkwwwww'],
+  finch:['....yyyy....','...yywyyy...','...ykyyyyy..','..oyyyyvvyy.','..yyyyvvvvyy','...yyyyyvv..','....yyyy....','....o..o....'],
+  rune:['....y....','...ywy...','..ywvwy..','.ywvvvwy.','ywvvwvvwy','.ywvvvwy.','..ywvwy..','...ywy...','....y....'],
+  prism:['...yyy......','..ywyyt.ggg.','..yyyy.ggwgg','...yy.ggggg.','.ooo.wwggg..','owoo.wk.ppp.','ooooo.w.ppwp','.oo.vvv.pppp','...vvwvv.pp.','...vvvvv....','....vvv.....'],
   bloom:['...rr...','...pr...','rr.pp.rr','rppyyppp','..ryyr..','.pr..rp.','.rr..rr.'],
   ruby:['..rrrr..','.rpwwpr.','rpwppppr','.rppppr.','..rppr..','...rr...'],
   music:['...rrrrr','...r..rr','...r..rr','...r..rr','.rrr.rrr','rrrr.rr.','.rr.....'],
@@ -27,7 +37,7 @@ const sprites={
 }
 function pixel(rows){
   const cells=rows.flatMap((row,y)=>[...row].map((v,x)=>[x+1,y+1,v])).filter(t=>t[2]!=='.')
-  const colors={r:'#c52c53',p:'#ff98b9',w:'#fff8e9',c:'#66efff',y:'#ffdd7b',k:'#784761',v:'#c091ff'}
+  const colors={r:'#c52c53',p:'#ff98b9',w:'#fff8e9',c:'#66efff',y:'#ffdd7b',k:'#784761',v:'#c091ff',o:'#ff9838',g:'#74dca5',t:'#ec5921'}
   return [rows[0].length+2,rows.length+2,[1,0].map(n=>cells.map(([x,y,k])=>
     '<rect x="'+(x-n)+'" y="'+(y-n)+'" width="'+(1+n*2)+'" height="'+(1+n*2)+'" fill="'+(n?ink:colors[k])+'"/>').join('')).join('')]
 }

@@ -55,7 +55,7 @@
 
 body[data-pb-size=small][data-pb-scenery] .pb-head{max-width:min(45cqw,230px)}
 body[data-pb-size=large][data-pb-scenery][data-pb-detail=rich] .pb-head{--pb-hero-width:clamp(190px,50vh,520px)}
-body[data-pb-size=large][data-pb-scenery][data-pb-detail=rich]:is([data-pb-cast=trio],[data-pb-cast=quartet]) .pb-head {width:min(71cqw,76vh,695px)}
+body[data-pb-size=large][data-pb-scenery][data-pb-detail=rich]:is([data-pb-cast=trio],[data-pb-cast=quartet],[data-pb-cast=quintet]) .pb-head {width:min(71cqw,76vh,695px)}
 body[data-pb-texture]:not([data-pb-texture=theme]) .pb-scene{background:transparent!important}
 body[data-pb-texture]:not([data-pb-texture=theme]) .pb-scene:before{transform:none!important;opacity:.85!important;mask-image:radial-gradient(ellipse,black,transparent 85%)!important}
 body[data-pb-texture=none] .pb-scene:before,body[data-pb-off~=reading] .pb-scene:before {display:none!important}
@@ -68,8 +68,7 @@ body[data-pb-off~=avatars] .pb-desk,body[data-pb-off~=avatars] .pb-picks,body[da
 body[data-pb-off~=bubbles] .pb-says,body[data-pb-off~=icons] [data-chat-flow-kind=assistant-step] :is(h1,h2)::before,
 body[data-pb-off~=reading] [data-turn-process]::before {display:none!important}
 body[data-pb-off~=avatars] [data-shortcut-modal=settings] nav,body[data-pb-off~=icons] [data-slot=sidebar] [data-icon]{background-image:none!important}
-body[data-pb-off~=icons] [data-slot=sidebar] svg[data-icon]>use,body[data-pb-off~=icons] [data-composer-card] button svg>path{visibility:visible!important}
-body[data-pb-off~=icons] [data-composer-card] button[class*="_primary"] svg {clip-path:none!important;background:none!important}
+body[data-pb-off~=icons] [data-slot=sidebar] svg[data-icon]>use{visibility:visible!important}
 body[data-pb-off~=reading] [data-slot=sidebar]>[class*="_root"] {background-image:none!important}
 body[data-pb-off~=reading] .md-code-block {box-shadow:0 0 0 1px var(--pb-line)!important}
 body[data-pb-off~=reading] [data-chat-flow-kind=assistant-step] table thead {background:var(--pb-panel)}
@@ -77,3 +76,31 @@ body[data-pb-off~=reading] [data-code-block-banner]::before,body[data-pb-off~=re
 body[data-pb-off~=reading] [data-chat-flow-kind=assistant-step] :is(p,li){line-height:1.75}
 @container (max-width:530px){body[data-pb-size=large][data-pb-scenery] .pb-head{max-width:60cqw}}
 @media(max-height:575px){body[data-pb-size][data-pb-scenery] .pb-head{max-width:min(32vh,160px)!important}}
+/* Follow actual grid units on the new pixel sheets. At tiny widths the
+   host's available space wins. The wide photo can use more horizontal space. */
+body[data-pb-scenery][data-pb-cast=quintet][data-pb-size=small] .pb-head{max-width:min(78cqw,360px)}
+body[data-pb-scenery][data-pb-cast=quintet][data-phoebe=pixel] .pb-head{max-width:min(78cqw,480px)}
+body[data-pb-scenery][data-pb-cast=quintet][data-phoebe=pixel][data-pb-size=small] .pb-head{width:240px}
+body[data-pb-scenery][data-pb-cast=xixi][data-phoebe=pixel][data-pb-size=small] .pb-head{width:192px}
+@container (min-width:930px){
+ @media(min-height:780px){
+   body[data-pb-scenery][data-pb-cast=quintet][data-phoebe=pixel][data-pb-size=large][data-pb-detail=rich] .pb-head{width:720px;max-width:720px}
+ }
+}
+@media(min-height:761px){
+ body[data-pb-scenery][data-pb-cast=xixi][data-phoebe=pixel][data-pb-size=normal] .pb-head{width:min(55cqw,round(down,clamp(256px,45vh,384px),64px))}
+}
+@container (max-width:615px){
+ body[data-pb-scenery][data-pb-cast=quintet][data-phoebe=pixel][data-pb-size] .pb-head{width:240px}
+}
+@media(max-height:760px){
+ body[data-pb-cast=xixi][data-pb-scenery][data-phoebe=pixel] .pb-head{max-width:min(55cqw,256px)}
+}
+@media(max-height:640px){
+ body[data-pb-cast=xixi][data-pb-scenery][data-phoebe=pixel] .pb-head{max-width:min(55cqw,192px)}
+}
+@media(max-height:575px){
+ body[data-pb-cast=xixi][data-pb-scenery][data-phoebe=pixel] .pb-head{max-width:min(55cqw,128px)!important}
+ body[data-pb-cast=quintet][data-pb-size][data-pb-scenery] .pb-head{max-width:min(78cqw,68vh,320px)!important}
+ body[data-pb-cast=quintet][data-pb-size][data-phoebe=pixel][data-pb-scenery] .pb-head{width:min(78cqw,240px)}
+}

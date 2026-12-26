@@ -35,7 +35,7 @@
     if(!chunks.has(key)){
       const requests={room:()=>require.async('./client.room.js'),album:()=>require.async('./client.album.js'),
         studio:()=>require.async('./client.studio.js'),card:()=>require.async('./client.card.js'),
-        prompts:()=>require.async('./client.prompts.js')}
+        pet:()=>require.async('./client.pet.js'),birds:()=>require.async('./client.birds.js'),prompts:()=>require.async('./client.prompts.js')}
       chunks.set(key,requests[key]().then(m=>m.create(api)).catch(e=>{chunks.delete(key);throw e}))
     }
     return chunks.get(key)
@@ -105,19 +105,72 @@
       el.showModal()
       return ()=>el.close()
     },[])
+    function inserted(){
+      // An open modal makes the host composer inert. Restore the exact
+      // originating editor only after insertText has accepted the revision.
+      const el=ref.current
+      const card=el?.closest('[data-composer-card]')
+      el?.close()
+      close()
+      const field=card?.querySelector('[data-composer-input][contenteditable="true"]')
+      if(field?.isConnected && (document.activeElement===document.body||card.contains(document.activeElement)))
+        field.focus({preventScroll:true})
+    }
     return h('dialog',{ref,className:'dq-modal dq',onCancel:close,onClick:e=>{if(e.target===e.currentTarget)close()},'aria-label':'提示词工具箱'},
-      h('div',{className:'dq-dialog-body'},btn('×',close,'dq-close',{'aria-label':'关闭提示词'}),props.span?h(Lazy,{part:'prompts',...props,close}):h('p',{role:'alert'},'无法取得插入位置，请关闭后重新点入输入框。')))
+      h('div',{className:'dq-dialog-body'},btn('×',close,'dq-close',{'aria-label':'关闭提示词'}),props.span?h(Lazy,{part:'prompts',...props,close:inserted}):h('p',{role:'alert'},'无法取得插入位置，请关闭后重新点入输入框。')))
   }
   function Room({useTheme}){
     const p=usePrefs()
     if(p.loading)return null
     return h(Lazy,{part:'room',useTheme})
   }
-  const api={React,h,btn,pic,url,duty,local,useSignal,useLocal,useDisplay,useEditor,useTick,Lazy,Panel,load,
+  function petAppearance(p,s){
+    const ch=s.pet?.character,style=s.pet?.style,size=s.pet?.size
+    return {character:solo.includes(ch)?ch:solo.includes(p.character)?p.character:'xixi',
+      style:styles.includes(style)?style:p.style,size:['small','large'].includes(size)?size:'normal'}
+  }
+  function exportPet(p,s){
+    const file=URL.createObjectURL(new Blob([JSON.stringify(petAppearance(p,s))],{type:'application/json'}))
+    const a=document.createElement('a')
+    a.href=file;a.download='Quintet-Pet.json';a.click()
+    setTimeout(()=>URL.revokeObjectURL(file),30000)
+  }
+  const api={petAppearance,exportPet,birdUrl,legacyLook,React,h,btn,pic,url,duty,local,useSignal,useLocal,useDisplay,useEditor,useTick,Lazy,Panel,load,
     defaults,cast,castName,captions,styles,solo,collection,portraitField,selected,groups,workKeys,shifts,isTeam,dayKey,
     medalList,toggleStar,earn,clearLocal,displayTime,remaining,parseLook,lookOf,insertTemplate,
     translate:ctx.locale.bind(id),back:()=>ctx.layout.selectPanel(null)}
   ctx.effect(()=>()=>{views.clear();chunks.clear()})
+  // A separate, on-demand React root keeps the companion available when
+  // the sidebar is collapsed. No desktop privileges or document-wide input hooks.
+  ctx.effect(()=>{
+    let host,instance,closed=false,wanted=false
+    function dispose(){
+      instance?.unmount();instance=null;host?.remove();host=null
+    }
+    function syncPet(){
+      const enabled=!pendingConfig(snapshot())&&!!options().pet
+      if(closed||enabled===wanted)return
+      wanted=enabled
+      if(!enabled){queueMicrotask(()=>{if(!wanted)dispose()});return}
+      if(instance)return
+      load('pet').then(Pet=>{
+        if(closed||!wanted||instance)return
+        const {createRoot}=require('react-dom/client')
+        host=document.createElement('div')
+        host.dataset.quintetPetRoot=''
+        document.body.append(host)
+        instance=createRoot(host)
+        instance.render(h(Pet))
+      }).catch(()=>{
+        if(closed||!wanted)return
+        dispose();wanted=false
+        duty.announce('oops','桌宠未加载，请关闭再开启')
+      })
+    }
+    const off=subscribe(syncPet)
+    syncPet()
+    return ()=>{closed=true;off();dispose()}
+  })
   slot('main',{key:'phoebe-duty',locale:id},Room)
   ctx.effect(()=>{
     let release

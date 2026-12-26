@@ -15,3 +15,8 @@ node_modules/
 /docs/verification.md
 
 /client.*.js
+
+# Intermediate captures used only for building the in-plugin selector
+/output/v4/host/previews/
+/output/v4/host/previews-desktop/
+/output/v4/host/preview-*-matrix.json

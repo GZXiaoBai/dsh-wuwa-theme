@@ -5,7 +5,7 @@ const knobs=[
  ['alerts','会话提醒',[['all','全部提醒'],['important','仅重要'],['off','静默']]],
 ]
 const options3=[['avatars','角色头像'],['props','装饰道具'],['bubbles','对话气泡'],['icons','专属图标'],['windows','代码窗口'],['companion','侧栏陪伴区'],['reading','代码阅读模式']]
-const features3=[['room','值班室入口'],['clock','专注钟'],['toolbox','提示词工具箱'],['collect','纪念册与集章']]
+const features3=[['pet','窗口桌宠'],['room','值班室入口'],['clock','专注钟'],['toolbox','提示词工具箱'],['collect','纪念册与集章'],['journal','观鸟手帐与书签']]
 const colors=[['original','原色','var(--pb-blue)'],['ocean','海蓝','#2473dd'],['rose','樱粉','#da467d'],['mint','薄荷','#10a386'],['amber','琥珀','#e19700'],['violet','紫罗兰','#874dd2'],['custom','自定义','']]
 function View({compact=false,useTheme}){
  const {prefs:p,locked,write,note}=useEditor(),s=useLocal(),live=useDisplay()
@@ -25,7 +25,7 @@ function View({compact=false,useTheme}){
  }
  function step(){
    if(p.rotation==='fixed'){
-     const next=solo[(solo.indexOf(p.character)+1)%4]
+     const next=solo[(solo.indexOf(p.character)+1)%solo.length]
      write('character',next)
    }else local.update(s=>{
      s.offset++
@@ -53,7 +53,7 @@ function View({compact=false,useTheme}){
  }
  function download(){
    const a=document.createElement('a')
-   a.download='Quartet-v3.json'
+   a.download='Quintet-v4.json'
    a.href=URL.createObjectURL(new Blob([JSON.stringify(lookOf(p),null,2)],{type:'application/json'}))
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
@@ -65,9 +65,17 @@ function View({compact=false,useTheme}){
      const look=parseLook(JSON.parse(await file.text()))
      if(await write('patch',look))tell('外观已导入')
      else tell('未能保存外观')
-   }catch{tell('文件不符合 v3 外观格式。未更改设置。')}
+   }catch{tell('文件不符合 v3 或 v4 外观格式。未更改设置。')}
  }
  return h('div',{className:'dq dq-stack dq-studio'},
+  h('section',{className:'dq-paper dq-studio-pet'},
+     pic(live,petAppearance(live,s).character,'hello','dq-pet-sample',petAppearance(live,s).style),
+     h('div',null,h('h3',null,'五人桌宠'),h('small',null,'点一下摸头，长按抱起，拖到边缘贴靠。点「···」或右键打开口袋。')),
+     h('div',{className:'dq-flex'},
+       btn(p.pet?'收起桌宠':'让桌宠出来',()=>write('pet',!p.pet),'dq-main',{disabled:locked}),
+       btn('导出桌宠外观',()=>exportPet(live,s),'dq-button'),
+       p.pet&&btn('找回位置',()=>local.update(d=>{d.pet={...d.pet,x:.98,y:.89,fold:false}}).catch(()=>tell('未能找回')),'dq-link')),
+     h('small',{className:'dq-pet-guide'},'在其他软件上方显示需另开原生桌宠，导入外观只带角色、画风和大小。')),
   !compact&&h('div',{className:'dq-paper'},h(Panel,{t:translate,useTheme,standalone:true})),
   h('section',{className:'dq-paper'},
     h('div',{className:'dq-between'},h('h2',null,'主题工坊'),h('small',null,'当前 · '+castName[live.character])),
@@ -76,7 +84,7 @@ function View({compact=false,useTheme}){
     h('div',{className:'dq-between dq-roster'},h('div',{className:'dq-flex'},...solo.map(ch=>
       btn(h(React.Fragment,null,pic(p,ch,'thumb','dq-tiny'),s.heroes.includes(ch)?'★':'☆'),()=>local.update(data=>{data.cover=null;toggleStar(data,'heroes',ch)}).catch(()=>tell('收藏失败')),'dq-button',{key:ch,'aria-pressed':s.heroes.includes(ch),'aria-label':'收藏角色'+castName[ch],title:castName[ch]}))),
       btn('换个人陪我',step,'dq-button',{disabled:locked})),
-    h('small',null,'随机值班优先从已加星的角色中抽取，未收藏时从四人中抽取。直接点选角色会恢复固定值班。'),
+    h('small',null,'随机值班优先从已加星的角色中抽取，未收藏时从五人中抽取。直接点选角色会恢复固定值班。'),
     h('div',{className:'pb-pref'},h('b',null,'强调色'),h('div',{className:'dq-chips'},...colors.map(([key,title,hex])=>
       btn(h(React.Fragment,null,h('i',{style:{background:hex||value}}),title),()=>write(key==='custom'?'patch':'accent',key==='custom'?{accent:key,customColor:value}:key),'',{key,disabled:locked,'aria-pressed':p.accent===key})),
       h('input',{type:'color','aria-label':'自定义颜色',value,onChange:e=>color(e.target.value),disabled:locked}),

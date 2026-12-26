@@ -1,7 +1,7 @@
 {
   "name": "@local/dsh-theme-phoebe",
-  "version": "3.0.0",
-  "description": "鸣潮四重奏 · 四人值班室 | DeepSeek Harness",
+  "version": "4.0.0",
+  "description": "鸣潮五重奏 · 西西的观鸟手帐 | DeepSeek Harness",
   "type": "module",
   "private": true,
   "engines": {

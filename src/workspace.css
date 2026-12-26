@@ -104,7 +104,18 @@ body:not([data-pb-off~=windows])[data-phoebe=pixel] [data-code-block-banner] [cl
 /* Process, permissions and dock */
 body[data-phoebe] [data-step-process-body] {background-color:var(--pb-panel);border-radius:var(--dsw-radius-md);box-shadow:inset 3px 0 var(--pb-line)}
 body[data-phoebe] [data-step-process-content] {padding-inline:9px}
-body[data-phoebe] [data-disclosure-row]:hover {background:var(--pb-tint)}
+body[data-phoebe] [data-inspect-scope]:not([data-state=error],[data-state=stopped]) [data-disclosure-row]:hover {background:var(--pb-tint)}
+/* Shell output may use a generic IN/OUT card when no exit status exists.
+   Do not infer status from the presence of an output block. */
+body:not([data-pb-off~=windows])[data-phoebe] [data-inspect-scope] [class*="_ioCard"] {
+  background:var(--pb-code);border:1px solid var(--pb-rule);border-radius:var(--dsw-radius-md);
+}
+body[data-phoebe] [data-inspect-scope] [class*="_ioText"]:not([data-error]) {
+  color:var(--pb-ink);overflow-wrap:anywhere;
+}
+body[data-phoebe] [data-inspect-scope] [class*="_ioLabel"] {color:var(--pb-caption)}
+body[data-phoebe] [data-inspect-scope] [class*="_ioText"][data-error] {color:var(--dsw-alias-state-error-primary)}
+body[data-phoebe] [data-inspect-scope] [data-disclosure-row]:focus-visible {outline:2px solid var(--pb-blue);outline-offset:-2px}
 body[data-phoebe] [data-approval-key] {box-shadow:0 0 0 1px var(--pb-rule),var(--pb-frame)}
 body[data-phoebe][data-pb-reactions] [data-chat-running]:not([data-holding])::before {width:48px;height:42px}
 body[data-phoebe=pixel][data-pb-reactions] [data-chat-running]:not([data-holding])::before {background:var(--pb-art-hour) left center / 20px 26px no-repeat,var(--pb-typing-img) right center / 42px 42px no-repeat;width:70px}
@@ -201,10 +212,9 @@ body[data-phoebe] .pb-choices button[aria-pressed=true] .pb-caption:before {
 }
 body[data-phoebe=pixel] .pb-choices button[aria-pressed=true] .pb-caption:before {background-image:var(--pb-art-gem)}
 body[data-phoebe] .pb-caption strong {margin-inline-end:auto}
-body[data-phoebe] [data-composer-card]:has([data-composer-input] [data-lexical-text]) button[class*="_primary"]:not(:disabled) {
-  background-color:var(--pb-gold);color:#263557;border:1.5px solid #263557;
+body[data-phoebe] [data-composer-card]:has([data-composer-input] [data-lexical-text]) button[aria-busy=false]:enabled:not([data-sending]):has(>svg>path:only-child[d^="M8.3125 0.980183C8.66767"]) {
+  background-color:var(--pb-gold);color:#22233d;border:1.5px solid #263557;
 }
-body[data-phoebe] [data-composer-card]:has([data-composer-input] [data-lexical-text]) button[class*="_primary"]:has(rect) {background:var(--pb-action);color:white}
 [data-pb-scenery] .pb-greeting .pb-drafting {display:none}
 [data-conversation-content]:has([data-composer-input] [data-lexical-text]) .pb-default {display:none}
 [data-conversation-content]:has([data-composer-input] [data-lexical-text]) .pb-greeting .pb-drafting {display:inline}

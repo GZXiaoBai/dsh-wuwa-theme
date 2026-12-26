@@ -19,6 +19,22 @@ const palettes = {
 }
 // Curated paper, navigation, text, controls, studio ink and highlights for each mode.
 const swatches={
+  xixi:{
+    sticker:[
+      'fff9ed ffe6ca 40263a 983b14 ffaa58 9e5b3d 684334 754f49 e4d6fa fffffb fcefe5 ffd7a2 e6c5b1 ad4319 863212 faf3ec 146259 75459d',
+      '211b2a 312334 fff3e7 ffb681 ffa862 c88b74 e3ccdf c8abc3 544575 372a41 2e2136 643745 694659 a74223 883219 191423 83e4c4 e4bbff'],
+    pixel:[
+      'fff3dd e7dbfa 33213d 883b11 ffad44 36213f 533560 69446a c6adf6 fffdf2 f8e6d7 ffc986 b698b0 953d1d 732c14 f2ebf8 236442 74338b',
+      '19152e 282146 fff4dc ffb671 ffab45 110a22 edd9ff cbb9e3 846bc4 372a50 2c1e3c 643f65 706092 994322 793315 141024 76e4c9 e6b6ff']
+  },
+  quintet:{
+    sticker:[
+      'fff9f5 deeff1 24344f 1c5475 ffa75a 4b718e 39516a 4b5a72 f7d4e6 fffffd f1eef8 d1e6ff b6ccdc 216282 134969 eff3f8 166155 824390',
+      '161e30 202e47 f1f7ff 98e4de ffb567 80afc2 c6dce7 bccbe4 654163 283957 222e47 355776 526d82 22646d 0f485d 12182a 8ce4be f6bde0'],
+    pixel:[
+      'eff9ff d1d9fa 292240 53328b ff9775 2a2554 433d63 5e5077 83dbdb fffcfa e6e4fa ffd5c6 b4abda 5843a4 402d86 eceafa 18604a 913574',
+      '12152b 221e40 f4f1ff c6c7ff ffbb75 090e24 d9d8ff b1bedf 36767e 312b56 262348 4c457b 615b8d 584d9d 41387b 111228 98e7cc ffacda']
+  },
   yaya:{
     sticker:[
       'fbf5ff e9d9f6 2f2039 63398b 88dcf0 775380 533760 70596d d6ebfc fffaff eee7fc d9c2f6 ccbadd 67408c 532375 f4efff 116467 b33567',
@@ -159,7 +175,7 @@ function tune(base,options){
   const p={...base}
   const swatch=options.accent==='custom'?options.customColor:accents[options.accent]
   const pair=[0,1]
-  const surfaces=i=>['paper','side','card','panel','code'].map(k=>p[k][i])
+  const surfaces=i=>['paper','side','card','panel','code','active'].map(k=>p[k][i])
   if(/^#[0-9a-f]{6}$/i.test(swatch)){
     p.blue=pair.map(i=>safeTone(swatch,surfaces(i),i))
     p.action=pair.map(i=>safeTone(swatch,['#ffffff'],false,4.8))
