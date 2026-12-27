@@ -1,0 +1,8 @@
+{
+  "target": "web",
+  "version": "4.1.1",
+  "errors": [],
+  "initial": "unsupported",
+  "webRPC": "quintet/forbidden",
+  "passed": true
+}

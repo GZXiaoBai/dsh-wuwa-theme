@@ -1,11 +1,11 @@
 {
   "name": "@local/dsh-theme-phoebe",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "鸣潮五重奏 · 桌面联动版 | DeepSeek Harness",
   "type": "module",
   "private": true,
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.3.0-rc.3 || ^0.4.0-rc.1"
   },
   "exports": {
     ".": "./index.js",
@@ -60,6 +60,7 @@
   },
   "devDependencies": {
     "fake-indexeddb": "^6.2.9",
-    "sharp": "^0.34.5"
+    "sharp": "^0.34.5",
+    "semver": "7.8.6"
   }
 }

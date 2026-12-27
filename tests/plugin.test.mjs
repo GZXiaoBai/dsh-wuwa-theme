@@ -17,7 +17,7 @@ function browser(load,document){
 }
 const pkg=JSON.parse(read('package.json','utf8'))
 test('configuration has versioned host entry and default settings',()=>{
-  assert.equal(pkg.engines.dsh,'^0.3.0-rc.3')
+  assert.equal(pkg.engines.dsh,'^0.3.0-rc.3 || ^0.4.0-rc.1')
   assert.ok(read('cordis.patch.yml','utf8').includes(pkg.name))
   assert.deepEqual(Object.keys(Config.dict).sort(),Object.keys(defaults).sort())
 })
@@ -144,7 +144,7 @@ test('content-addressed assets are complete and entry stays under 200kB',()=>{
   const entry=read('client.js','utf8')
   assert.ok(Buffer.byteLength(entry)<200000)
   assert.equal(pkg.exports['./assets/*'],'./lib/assets/*')
-  assert.equal(pkg.version,'4.1.0')
+  assert.equal(pkg.version,'4.1.1')
   assert.ok(pkg.files.includes('lib/assets'))
   assert.doesNotMatch(entry,/data:image\//)
   const files=readdirSync('lib/assets')
@@ -266,4 +266,25 @@ test('cold rc.5 start waits for real host settings before consuming an overdue r
   assert.equal(reader.get().stats.rounds,1)
   assert.deepEqual(await reader.listPhotos(),[])
   assert.deepEqual(reader.get().badges,{})
+})
+
+test('published manifest includes both DSH lines under the real prerelease policy',async()=>{
+  const {default:semver}=await import('semver')
+  const allowed=v=>semver.satisfies(v,pkg.engines.dsh,{includePrerelease:true})
+  for(const v of ['0.3.0-rc.3','0.3.0-rc.5','0.3.0','0.4.0-rc.1','0.4.0'])assert.ok(allowed(v),v)
+  for(const v of ['0.2.9','0.3.0-rc.2','0.4.0-alpha.1','0.5.0-rc.1','0.5.0'])assert.ok(!allowed(v),v)
+})
+
+test('0.4 Cordis resolves the colon name while 0.3 keeps its original service key',()=>{
+  let module
+  const {globals}=browser(x=>module=x,{})
+  vm.runInNewContext(read('client.js','utf8'),globals)
+  const entry=module.factory(Object.assign(()=>({}),{asset:x=>x}))
+  assert.ok(entry.inject.includes('uiSession'))
+  assert.ok(!entry.inject.includes('uiSession.sessionStatus'))
+  for(const [fiber,expected] of [[{},'uiSession.sessionStatus'],[{task(){}},'uiSession:sessionStatus']]){
+    let subscribed
+    entry.apply({fiber,inject(keys,install){subscribed=keys[0];assert.equal(typeof install,'function')}})
+    assert.equal(subscribed,expected)
+  }
 })

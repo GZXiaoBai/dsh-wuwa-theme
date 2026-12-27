@@ -23,3 +23,8 @@ node_modules/
 
 # Platform builds staged for the combined npm distribution
 /native-runtime/
+
+# Full local rc.1 capture sets, summarized by the checked-in matrices
+/output/v411/candidate/*.png
+/output/v411/matrix/screens/
+/output/v411/matrix/host/screens-web/

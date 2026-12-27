@@ -1,0 +1,12 @@
+{
+  "desktop": 64,
+  "web": 64,
+  "installedFiles": 708,
+  "checkedSHA256": "12944b44264864d103f15ea94fe83aeed52251460ea1d2956a7b44020ba7115b",
+  "repack": [
+    "package/README.md",
+    "package/docs/DETAIL.md",
+    "package/package.json"
+  ],
+  "releaseSHA256": "8cd6cf687d8a757aba3844dca5c504a5ed1f6240bec9f64702b6b415750022b2"
+}

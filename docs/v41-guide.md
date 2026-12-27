@@ -1,11 +1,11 @@
 # v4.1 桌面联动使用指南
 
-[下载 macOS / Windows 通用插件](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/local-dsh-theme-phoebe-4.1.0.tgz) · [校验和](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/SHA256SUMS.txt) · [联动实机图](v41-gallery.md)
+[下载 v4.1.1](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.1/local-dsh-theme-phoebe-4.1.1.tgz) · [v4.1.1 兼容性说明](v411.md) · [联动实机图](v41-gallery.md)
 
 ## 只安装一个插件
 
-1. 使用本机 DeepSeek Harness 桌面版，推荐 0.3.0-rc.5。打开「插件」的添加菜单，选择「安装第三方插件」，填入 `local-dsh-theme-phoebe-4.1.0.tgz` 的完整路径。保留压缩格式。包内同时包含 Mac 和 Windows 组件，运行时只启动本机需要的一个。
-2. 从 v4.0 升级时请保留原配置、个人资料目录和客户端本机数据。若宿主不允许重复添加同名包，先退出旧版独立桌宠并备份数据，按宿主提示移除旧插件、重启并安装新版。无需安装独立桌宠、.NET、Python 或额外服务。宿主首次安装插件依赖可能需要联网。
+1. 使用本机 DeepSeek Harness 桌面版，本版适配 0.4.0-rc.1。打开「插件」的添加菜单，选择「安装第三方插件」，填入 `local-dsh-theme-phoebe-4.1.1.tgz` 的完整路径。保留压缩格式。包内同时包含 Mac 和 Windows 组件，运行时只启动本机需要的一个。
+2. 从 v3 或 v4 升级时请保留原配置、个人资料目录和客户端本机数据。若宿主不允许重复添加同名包，先退出旧版独立桌宠并备份数据，按宿主提示移除旧插件、重启并安装新版。无需安装独立桌宠、.NET、Python 或额外服务。宿主首次安装插件依赖可能需要联网。
 3. 在「值班室 → 主题工坊」点 **开启系统桌宠**。也可从插件详情的工坊开启。开关默认关闭。首次开启会校验随包程序并准备一份私有运行副本，状态变为「已联动」后即可切换到别的软件。
 4. 旧版 JSON 导出入口只保留给独立版用户。系统联动不依赖该文件。若屏幕上有重复的两套角色，请先从旧版独立程序的菜单退出，插件不会替你结束其他进程。
 

@@ -1,0 +1,14 @@
+{
+  "sha256": "8cd6cf687d8a757aba3844dca5c504a5ed1f6240bec9f64702b6b415750022b2",
+  "bytes": 102031510,
+  "files": {
+    "web": {
+      "count": 708,
+      "mismatches": 0
+    },
+    "desktop": {
+      "count": 708,
+      "mismatches": 0
+    }
+  }
+}

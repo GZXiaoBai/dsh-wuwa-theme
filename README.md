@@ -1,25 +1,28 @@
 <h1 align="center">鸣潮五重奏 · 系统桌宠</h1>
 
-<p align="center">DeepSeek Harness 主题插件 v4.1.0　·　macOS 与 Windows 共用一个安装包</p>
+<p align="center">DeepSeek Harness 主题插件 v4.1.1　·　<strong>已适配 DSH v0.4.0-rc.1</strong>　·　macOS / Windows x64</p>
 
 <p align="center">
-  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/local-dsh-theme-phoebe-4.1.0.tgz"><strong>下载 v4.1.0 一体化插件（97.3 MiB）</strong></a>　·　
-  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/tag/v4.1.0">版本说明</a>　·　
+  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.1/local-dsh-theme-phoebe-4.1.1.tgz"><strong>下载 v4.1.1 一体化插件（97.3 MiB）</strong></a>　·　
+  <a href="https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/tag/v4.1.1">版本说明</a>　·　
+  <a href="docs/v411.md">兼容性验收</a>　·　
   <a href="docs/v41-guide.md">安装与升级</a>　·　
   <a href="docs/v41-gallery.md">联动实机图</a>
 </p>
 
-[![鸣潮五重奏 v4.1.0 系统桌宠联动示意，使用工坊实机界面与随包角色素材排版](output/v41/cover.webp)](docs/v41-gallery.md)
+[![鸣潮五重奏 v4.1.1 系统桌宠联动示意，使用工坊实机界面与随包角色素材排版](output/v411/cover.webp)](docs/v411.md)
 
 **切到编辑器写代码，桌面上的搭档也能告诉你 DSH 在忙什么。** 任务在跑，菲比敲起键盘。遇到需要你确认的操作，小爱会提醒你。右键桌宠就能切换 DSH 搭档、画风，或暂停当前专注。
 
-## 只装一次
+## 安装与升级
 
-1. [下载 `local-dsh-theme-phoebe-4.1.0.tgz`](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/local-dsh-theme-phoebe-4.1.0.tgz)。在本机 DeepSeek Harness 桌面版打开「插件 → 添加插件 → 安装第三方插件」，选择原始 `.tgz`，保留压缩格式。
+**升级 DSH 后遇到「插件不兼容」？** v4.1.1 修复了旧版在 DSH v0.4.0-rc.1 上被拒绝安装的问题，并适配了新版会话状态服务。直接安装新版即可，无需开启版本豁免。
+
+1. [下载 `local-dsh-theme-phoebe-4.1.1.tgz`](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.1/local-dsh-theme-phoebe-4.1.1.tgz)。在本机 DeepSeek Harness 桌面版打开「插件 → 添加插件 → 安装第三方插件」，选择原始 `.tgz`，保留压缩格式。
 2. 进入 **值班室 → 主题工坊 → 开启系统桌宠**。首次开启会校验并启动对应系统的随包程序。看到「已联动」后就可以切到其他软件。
 3. 选西西独自陪伴，或让三人、四人、五人同时出现。每位都能单独拖动。下次启动 DSH 会沿用开关，退出 DSH 时联动桌宠也会退出。
 
-从 v4.0 升级时，请先退出旧的独立桌宠，保留原配置和客户端数据。沿用原包名 `@local/dsh-theme-phoebe`。新版无需另装桌宠、手动导入 JSON 或单独安装 .NET。首次安装插件依赖可能需要联网。[升级与找回说明](docs/v41-guide.md) · [校验和](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/SHA256SUMS.txt)
+从 v3 或 v4 升级时，请先退出旧的独立桌宠，保留原配置和客户端数据。沿用原包名 `@local/dsh-theme-phoebe`。新版无需另装桌宠、手动导入 JSON 或单独安装 .NET。首次安装插件依赖可能需要联网。[升级与找回说明](docs/v41-guide.md)
 
 ## 实时联动，双向操作
 
@@ -42,21 +45,21 @@
 
 | 西西 · 手绘贴纸 | 同一角色切换到像素 |
 |:---:|:---:|
-| [![西西手帐已联动](output/v41/host/desktop-linked.png)](output/v41/host/desktop-linked.png) | [![西西像素已联动](output/v41/host/desktop-changed.png)](output/v41/host/desktop-changed.png) |
-| **切换搭档 · 糯糯像素** | **五人同框 · 已联动** |
-| [![糯糯像素已联动](output/v41/host/desktop-role.png)](output/v41/host/desktop-role.png) | [![五人组已联动](output/v41/host/desktop-five.png)](output/v41/host/desktop-five.png) |
+| [![西西手帐已联动](output/v411/final/desktop-linked.png)](output/v411/final/desktop-linked.png) | [![西西像素已联动](output/v411/final/desktop-changed.png)](output/v411/final/desktop-changed.png) |
+| **切换搭档 · 糯糯像素** | **关闭系统桌宠 · 恢复窗口桌宠** |
+| [![糯糯像素已联动](output/v411/final/desktop-role.png)](output/v411/final/desktop-role.png) | [![窗口桌宠恢复](output/v411/final/desktop-off.png)](output/v411/final/desktop-off.png) |
 
-以上为 macOS 上 DSH 0.3.0-rc.5 的主题工坊实拍。状态行在原生程序确认后更新。页首封面和角色状态图是使用随包素材制作的示意图。[查看工作、提醒和专注状态对照](docs/v41-gallery.md)
+以上为 macOS 上 DSH v0.4.0-rc.1 的主题工坊实拍。状态行在原生程序确认后更新。页首封面和角色状态图是使用随包素材制作的示意图。[查看工作、提醒和专注状态对照](docs/v41-gallery.md)
 
 ## 兼容性
 
 | 使用环境 | 支持范围 |
 |---|---|
-| macOS 13+ · Apple Silicon / Intel | Universal 组件。Apple Silicon 已完成 rc.5 实机联动验证。Intel 已检查架构，未实机验证。组件采用本地签名，未经 Apple 公证 |
+| macOS 13+ · Apple Silicon / Intel | Universal 组件。Apple Silicon 已完成 DSH v0.4.0-rc.1 实机联动验证。Intel 已检查架构，未实机验证。组件采用本地签名，未经 Apple 公证 |
 | Windows 10 / 11 x64 | 内置自包含运行时。构建和通信协议已验证，程序未签名，Windows 原生窗口、托盘和鼠标行为尚待实机验证 |
 | Web | 继续使用窗口内桌宠。浏览器不能启动宿主机器上的系统桌宠 |
 
-建议使用本机 DSH 0.3.0-rc.5。下载前请确认来源并核对 [SHA-256](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.0/SHA256SUMS.txt)。遇到系统安全策略拦截时可使用窗口桌宠。[完整验收范围](docs/v41-report.md) · [安装和退出记录](docs/v41-host.md)
+保留 DSH v0.3.0-rc.3 起的 0.3 系列兼容路径。下载后请核对 [SHA-256 校验和](https://github.com/GZXiaoBai/dsh-wuwa-theme/releases/download/v4.1.1/SHA256SUMS.txt)。遇到系统安全策略拦截时可使用窗口桌宠。[本次验收](docs/v411.md) · [v4.1.0 历史记录](docs/v41-host.md)
 
 ## 值班室、主题与收藏
 

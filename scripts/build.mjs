@@ -72,7 +72,15 @@ window.__ModuleLoader__.load({
     ${read('src/palette.js','utf8')}
     ${['model','storage','runtime','talk','link'].map(inline).join('\n')}
     ${read('src/client.js','utf8').replace('/*DUTY*/',()=>inline('entry'))}
-    return { inject:['connection','theme','slots','configForms','locale','uiSession','uiSession.sessionStatus','uiWorkspace','sessions','workspaces','layout'], apply }
+    return { inject:['connection','theme','slots','configForms','locale','uiSession','uiWorkspace','sessions','workspaces','layout'],
+      apply(ctx) {
+        // Cordis in DSH 0.4 introduced Fiber.task and colon-separated services.
+        // Wait for the session table on both generations before mounting slots.
+        if (!ctx.inject) return apply(ctx)
+        const key=typeof ctx.fiber?.task==='function'?'uiSession:sessionStatus':'uiSession.sessionStatus'
+        ctx.inject([key],scope=>apply(scope))
+      }
+    }
   }
 })
 `
